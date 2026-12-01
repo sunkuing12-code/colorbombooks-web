@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>컬러봄북스 / 애니멀랜드 — 다이어리북 &amp; 스토리북</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin></script>
+  <script src="https://js.tosspayments.com/v1/payment"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              50: '#FDF6EC',
+              100: '#F8EFE2',
+              200: '#E8D9C5',
+              300: '#D4BFA5',
+            },
+            cocoa: {
+              900: '#2E1F14',
+              800: '#422E20',
+              700: '#583F2E',
+              600: '#6E523F',
+              500: '#806856',
+            },
+            blush: {
+              50: '#FCF3F0',
+              100: '#F7E3DC',
+              500: '#C47765',
+              600: '#A85D4C',
+            },
+            sage: {
+              50: '#F3F6F1',
+              100: '#E1EAE0',
+              600: '#51694F',
+              700: '#3D523B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Gowun Batang"', 'Georgia', 'serif'],
+            sans: ['"Pretendard"', '"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FDF5E8;
+      background-image: radial-gradient(circle at 50% 10%, #FFF9F0 0%, #F7ECDC 100%);
+      color: #2E1F14;
+      font-family: 'Pretendard', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-x: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    *, *::before, *::after {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .font-story {
+      font-family: 'Gowun Batang', Georgia, serif;
+    }
+    .collabom-logo-wrap {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .collabom-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 46%;
+      mix-blend-mode: multiply;
+      transform: scale(1.38);
+      pointer-events: none;
+      user-select: none;
+    }
+    /* Hide all native video controls/bars on Page 1 main video */
+    .page1-clean-video::-webkit-media-controls,
+    .page1-clean-video::-webkit-media-controls-enclosure,
+    .page1-clean-video::-webkit-media-controls-panel,
+    .page1-clean-video::-webkit-media-controls-play-button,
+    .page1-clean-video::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    /* 190mm x 260mm Notebook Page Container */
+    .note-190x260-page {
+      min-height: 540px;
+      background: #FFFDF9;
+      border: 1.5px solid #D4BFA5;
+      box-shadow: 0 12px 30px -12px rgba(46, 31, 20, 0.14);
+    }
+    .open-book-shell {
+      position: relative;
+      background: #FFFDF9;
+      border: 2px solid #DECBB3;
+      box-shadow:
+        0 26px 60px -20px rgba(46, 31, 20, 0.16),
+        0 4px 14px rgba(46, 31, 20, 0.06),
+        -5px 5px 0 #F6EEE2,
+        -6px 5px 0 1px #D4BFA5,
+        5px 5px 0 #F6EEE2,
+        6px 5px 0 1px #D4BFA5,
+        -10px 10px 0 #EFE5D6,
+        -11px 10px 0 1px #CAB49A,
+        10px 10px 0 #EFE5D6,
+        11px 10px 0 1px #CAB49A;
+    }
+    @media (min-width: 1024px) {
+      .open-book-gutter::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 40px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          rgba(235, 223, 205, 0) 0%,
+          rgba(198, 180, 156, 0.24) 38%,
+          rgba(140, 118, 94, 0.34) 50%,
+          rgba(198, 180, 156, 0.24) 62%,
+          rgba(235, 223, 205, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 15;
+      }
+    }
+    .diary-lined {
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 35px,
+        #DECBB3 35px,
+        #DECBB3 36px
+      );
+      line-height: 36px;
+    }
+    @keyframes pageTurnGentle {
+      0% {
+        opacity: 0.55;
+        transform: perspective(1200px) rotateY(4deg) translateX(3px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateX(0);
+      }
+    }
+    .animate-page-turn {
+      animation: pageTurnGentle 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body
+  oncontextmenu="return false;"
+  ondragstart="return false;"
+  class="min-h-screen flex flex-col text-base"
+>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef, useEffect } = React;
+
+    const BRAND_LOGO_IMG = "./assets/collabom-logo.png";
+    const PAGE1_MAIN_VIDEO_URL = "./assets/videos/page1-main.mp4";
+    const INPOCK_HUB_URL = "https://link.inpock.co.kr/bommharmony";
+    const YOUTUBE_HUB_URL = "https://www.youtube.com/@BommHarmony-o7q";
+
+    const ALL_4_ZIP_KO_FILENAME = "컬러봄북스_애니멀랜드_4종전체_다이어리북_스토리북_패키지_KO.zip";
+    const ALL_4_ZIP_EN_FILENAME = "ColorBomBooks_AnimalLand_All4_DiaryBook_Storybook_Package_EN.zip";
+
+    // ============================================================================
+    // [결제 · DB 모듈 설정 영역 — 토스페이먼츠 테스트 결제 + 주문/다운로드 이력 저장]
+    // • 토스 테스트 키 교체 위치: 아래 tossClientKey에 본인 테스트 키(test_ck_...) 입력
+    // • DB 저장 API 연동 시: dbApiUrl에 백엔드 주소(예: colorbombooks-pdf 배포 URL) 입력
+    // ============================================================================
+    const PAYMENT_GATEWAY_CONFIG = {
+      provider: "instant", // "instant" (테스트/Mock 즉시 결제) | "toss" (토스 테스트 키 발급 후 전환)
+      tossClientKey: "", // ← 토스 개발자센터 가입 후 본인 테스트 클라이언트 키(test_ck_...) 입력
+      dbApiUrl: "", // ← 백엔드(colorbombooks-pdf) 배포 후 URL 입력 시 DB 자동 기록
+      defaultPayMethod: "CARD",
+      successRedirectUrl: window.location.origin + window.location.pathname + "?paymentStatus=success",
+      failRedirectUrl: window.location.origin + window.location.pathname + "?paymentStatus=fail"
+    };
+
+    function saveOrderHistoryLocal(record) {
+      try {
+        const key = "colorbom_order_history_v2";
+        const prev = JSON.parse(localStorage.getItem(key) || "[]");
+        const next = [record, ...prev.filter((x) => x.orderId !== record.orderId)].slice(0, 50);
+        localStorage.setItem(key, JSON.stringify(next));
+      } catch (_) {}
+    }
+
+    async function requestCollabomPayment(orderPayload, onSuccess, onCancelOrError) {
+      try {
+        // [A] 토스페이먼츠(Toss Payments) 테스트 결제 모드
+        if (
+          PAYMENT_GATEWAY_CONFIG.provider === "toss" &&
+          typeof window.TossPayments === "function" &&
+          PAYMENT_GATEWAY_CONFIG.tossClientKey &&
+          /^https?:$/.test(window.location.protocol)
+        ) {
+          const tossPayments = window.TossPayments(PAYMENT_GATEWAY_CONFIG.tossClientKey);
+          await tossPayments.requestPayment(PAYMENT_GATEWAY_CONFIG.defaultPayMethod, {
+            amount: orderPayload.amountKrw,
+            orderId: orderPayload.orderId,
+            orderName: orderPayload.orderName,
+            customerName: orderPayload.customerName || "컬러봄북스 고객",
+            successUrl:
+              PAYMENT_GATEWAY_CONFIG.successRedirectUrl +
+              `&itemId=${encodeURIComponent(orderPayload.itemId)}&charScope=${encodeURIComponent(orderPayload.charScope)}`,
+            failUrl: PAYMENT_GATEWAY_CONFIG.failRedirectUrl
+          });
+          return;
+        }
+
+        // [B] 로컬 파일 열기 / 오프라인 폴백 테스트 승인 모드
+        const receipt = {
+          orderId: orderPayload.orderId,
+          paidAt: orderPayload.paidAt,
+          itemId: orderPayload.itemId,
+          charScope: orderPayload.charScope,
+          paidPrice: orderPayload.displayPrice,
+          pgProvider: "test-fallback"
+        };
+        saveOrderHistoryLocal(receipt);
+        if (typeof onSuccess === "function") onSuccess(receipt);
+      } catch (err) {
+        if (typeof onCancelOrError === "function") {
+          onCancelOrError(err);
+        }
+      }
+    }
+
+    // Tailwind JIT에서 인식 가능한 표준 크기만 사용하여 로고가 과하게 커지거나 깨지지 않도록 고정
+    function BrandLogo({ size = "sm", className = "" }) {
+      const dims =
+        size === "md"
+          ? "w-28 sm:w-32 h-9 sm:h-10"
+          : size === "nav"
+          ? "w-20 sm:w-24 h-7 sm:h-8"
+          : size === "footer"
+          ? "w-16 sm:w-20 h-5 sm:h-6"
+          : size === "xs"
+          ? "w-16 sm:w-20 h-5 sm:h-6"
+          : "w-20 sm:w-24 h-7 sm:h-8";
+      return (
+        <div className={`collabom-logo-wrap ${dims} ${className}`}>
+          <img
+            src={BRAND_LOGO_IMG}
+            alt="컬러봄북스 애니멀랜드"
+            draggable="false"
+            className="collabom-logo-img"
+          />
+        </div>
+      );
+    }
+
+    async function triggerDirectFileDownload(fileUrl, downloadFileName) {
+      try {
+        const res = await fetch(fileUrl);
+        if (!res.ok) throw new Error("Fetch failed");
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.setAttribute("download", downloadFileName);
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          if (a.parentNode) a.parentNode.removeChild(a);
+          URL.revokeObjectURL(blobUrl);
+        }, 1200);
+      } catch (err) {
+        const a = document.createElement("a");
+        a.href = fileUrl;
+        a.setAttribute("download", downloadFileName);
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 400);
+      }
+    }
+
+    async function buildAndDownloadBrowserZip(fileEntries, zipFileName) {
+      if (!window.JSZip) {
+        for (const entry of fileEntries) {
+          await triggerDirectFileDownload(entry.url, entry.name);
+        }
+        return;
+      }
+      const zip = new window.JSZip();
+      for (const entry of fileEntries) {
+        const res = await fetch(entry.url);
+        if (res.ok) {
+          const blob = await res.blob();
+          zip.file(entry.name, blob);
+        }
+      }
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      const blobUrl = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.setAttribute("download", zipFileName);
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        if (a.parentNode) a.parentNode.removeChild(a);
+        URL.revokeObjectURL(blobUrl);
+      }, 1500);
+    }
+
+    // ============================================================================
+    // 4종 캐릭터 데이터 (다이어리북과 스토리북 이야기 100% 동일 통일 & 줄거리 풍성하게 보강)
+    // - 문장 잘림/대명사 불일치 완전 해결
+    // - 한/영(KO/EN) PDF 및 ZIP 파일 1:1 언어별 경로 연동
+    // ============================================================================
+    const SERIES_CATALOG = [
+      {
+        id: "char-bomi",
+        key: "bomi",
+        charShortKo: "보미",
+        charShortEn: "Bomi",
+        characterKo: "팬더 '보미'",
+        characterEn: "Panda 'Bomi'",
+        pdfCoverTitleKo: "컬러봄북스 / 애니멀랜드 - 보미",
+        pdfCoverTitleEn: "ColorBom Books / Animal Land - Bomi",
+        titleKo: "애니멀랜드 : 보미 워터밤",
+        titleEn: "Animal Land : Bomi's Water Bomb",
+        subtitleKo: "다크서클도 괜찮아, 시원한 물놀이와 달콤한 아이스크림의 하루",
+        subtitleEn: "Dark Circles Are Okay — Cool Water Play & Sweet Ice Cream Dreams",
+        spineColor: "#5E7660",
+        coverColorImg: "./assets/series/bomi/s3-color.png",
+        coverLineImg: "./assets/series/bomi/s3-line.png",
+        bookPdfUrlKo: "./assets/pdfs/bomi-book-ko.pdf",
+        bookPdfFileNameKo: "컬러봄북스_애니멀랜드_보미_스토리북_190x260mm_16P_KO.pdf",
+        bookPdfUrlEn: "./assets/pdfs/bomi-book-en.pdf",
+        bookPdfFileNameEn: "ColorBomBooks_AnimalLand_Bomi_Storybook_190x260mm_16P_EN.pdf",
+        diaryPdfUrlKo: "./assets/pdfs/bomi-diary-ko.pdf",
+        diaryPdfFileNameKo: "컬러봄북스_애니멀랜드_보미_다이어리북_190x260mm_16P_KO.pdf",
+        diaryPdfUrlEn: "./assets/pdfs/bomi-diary-en.pdf",
+        diaryPdfFileNameEn: "ColorBomBooks_AnimalLand_Bomi_DiaryBook_190x260mm_16P_EN.pdf",
+        promoVideoUrl: "./assets/videos/bomi-promo.mp4",
+        promoVideoFileNameKo: "컬러봄북스_애니멀랜드_보미_홍보영상_KO.mp4",
+        promoVideoFileNameEn: "ColorBomBooks_AnimalLand_Bomi_PromoVideo_EN.mp4",
+        promoVideoTitleKo: "보미 공식 홍보영상 — 컬러봄북스 / 애니멀랜드",
+        promoVideoTitleEn: "Bomi Official Promo Video — ColorBom Books / Animal Land",
+        zipFileNameKo: "컬러봄북스_애니멀랜드_보미_전체패키지_KO.zip",
+        zipFileNameEn: "ColorBomBooks_AnimalLand_Bomi_CompleteSet_EN.zip",
+        scenes: [
+          {
+            sceneNumber: 1,
+            evenPage: "04",
+            oddPage: "05",
+            tocTitleKo: "1. 관람석의 보미",
+            tocTitleEn: "1. Bomi at the Viewing Stands",
+            storyKo: [
+              "관람석 맞은편 나무 그늘에 앉아 따스한 햇살을 받으며 꾸벅꾸벅 낮잠을 자는 보미예요.",
+              "조용히 감긴 눈꺼풀 위로 시원한 물소리가 들려오며 오늘의 다정한 꿈이 시작됩니다."
+            ],
+            storyEn: [
+              "Sitting in the gentle shade opposite the viewing stands, Bomi naps beneath the warm afternoon sun.",
+              "Over her softly closed eyelids, the sound of cool splashing water drifts in and begins her tender dream."
+            ],
+            colorImg: "./assets/series/bomi/s1-color.png",
+            lineImg: "./assets/series/bomi/s1-line.png"
+          },
+          {
+            sceneNumber: 2,
+            evenPage: "06",
+            oddPage: "07",
+            tocTitleKo: "2. 보미의 워터밤",
+            tocTitleEn: "2. Bomi's Water Bomb Festival",
+            storyKo: [
+              "꿈속에서 펼쳐진 신나는 워터밤 축제! 사방에서 시원한 물줄기가 분수처럼 솟아올라요.",
+              "다크서클이 턱밑까지 내려와도 아랑곳하지 않고 물장구를 치는 보미의 얼굴이 해맑게 빛납니다."
+            ],
+            storyEn: [
+              "In her dream, an exciting Water Bomb festival bursts to life with cool jets of water sparkling all around.",
+              "Even with dark circles drooping low, Bomi splashes with pure joy and her face beams brightly."
+            ],
+            colorImg: "./assets/series/bomi/s2-color.png",
+            lineImg: "./assets/series/bomi/s2-line.png"
+          },
+          {
+            sceneNumber: 3,
+            evenPage: "08",
+            oddPage: "09",
+            tocTitleKo: "3. 아이스크림 매점",
+            tocTitleEn: "3. The Sweet Ice Cream Shop",
+            storyKo: [
+              "신나게 물놀이를 마치고 보송보송해진 걸음으로 멈춰 선 달콤한 아이스크림 매점 앞이에요.",
+              "알록달록한 간식 향기가 솔솔 풍기는 이곳은 보미의 작은 행복이 머무는 아지트랍니다."
+            ],
+            storyEn: [
+              "After playing in the water, Bomi stops in front of the pastel ice cream shop filled with sweet aromas.",
+              "Decorated with colorful treats, this cozy corner is where Bomi's little everyday happiness lingers."
+            ],
+            colorImg: "./assets/series/bomi/s3-color.png",
+            lineImg: "./assets/series/bomi/s3-line.png"
+          },
+          {
+            sceneNumber: 4,
+            evenPage: "10",
+            oddPage: "11",
+            tocTitleKo: "4. 달콤한 아이스크림",
+            tocTitleEn: "4. A Sweet Bite of Ice Cream",
+            storyKo: [
+              "기다리던 아이스크림을 크게 한입 베어 물자, 사르르 녹는 시원함이 입안 가득 퍼져 나가요.",
+              "피로까지 단번에 잊게 해주는 달콤함에 보미의 두 눈이 분홍빛 하트로 반짝입니다."
+            ],
+            storyEn: [
+              "As she takes a big bite of her ice cream, cool creamy sweetness melts softly across her tongue.",
+              "Every trace of tiredness disappears at once, and Bomi's eyes sparkle brightly like pink hearts."
+            ],
+            colorImg: "./assets/series/bomi/s4-color.png",
+            lineImg: "./assets/series/bomi/s4-line.png"
+          },
+          {
+            sceneNumber: 5,
+            evenPage: "12",
+            oddPage: "13",
+            tocTitleKo: "5. 편안한 마음",
+            tocTitleEn: "5. A Peaceful Evening Heart",
+            storyKo: [
+              "어느덧 노을이 내려앉고 은은한 정원 조명 아래에서 보미는 천천히 숨을 고릅니다.",
+              "시원했던 물방울과 달콤했던 아이스크림의 여운을 떠올리며 오늘 하루의 행복을 되새겨요."
+            ],
+            storyEn: [
+              "Beneath the soft evening garden lights, Bomi takes a slow, peaceful breath as twilight settles in.",
+              "She quietly savors the memory of cool water drops and sweet ice cream that made her day shine."
+            ],
+            colorImg: "./assets/series/bomi/s5-color.png",
+            lineImg: "./assets/series/bomi/s5-line.png"
+          },
+          {
+            sceneNumber: 6,
+            evenPage: "14",
+            oddPage: "15",
+            tocTitleKo: "6. 아늑한 잠자리",
+            tocTitleEn: "6. Cozy Bedtime & Tomorrow's Dream",
+            storyKo: [
+              "포근한 이불을 덮고 아늑한 잠자리에 누운 보미의 입가에 잔잔한 미소가 번집니다.",
+              "다크서클이 내려와도 내일 또 즐겁게 물놀이를 할 수 있다는 설레는 꿈속으로 천천히 빠져들어요."
+            ],
+            storyEn: [
+              "Tucked under a warm blanket in her cozy bed, a gentle smile rests on Bomi's sleepy face.",
+              "She drifts into a fluttering dream, knowing that even with dark circles, she can splash happily again tomorrow."
+            ],
+            colorImg: "./assets/series/bomi/s6-color.png",
+            lineImg: "./assets/series/bomi/s6-line.png"
+          }
+        ]
+      },
+      {
+        id: "char-lulu",
+        key: "lulu",
+        charShortKo: "루루",
+        charShortEn: "Lulu",
+        characterKo: "기린 '루루'",
+        characterEn: "Giraffe 'Lulu'",
+        pdfCoverTitleKo: "컬러봄북스 / 애니멀랜드 - 루루",
+        pdfCoverTitleEn: "ColorBom Books / Animal Land - Lulu",
+        titleKo: "애니멀랜드 : 루루의 회전목마",
+        titleEn: "Animal Land : Lulu's Carousel",
+        subtitleKo: "목을 살짝 구부려도 마냥 행복한 회전목마와 기린 츄러스의 하루",
+        subtitleEn: "Happy on the Carousel Even with a Bent Neck — Lulu's Sweet Day",
+        spineColor: "#C58278",
+        coverColorImg: "./assets/series/lulu/s4-color.png",
+        coverLineImg: "./assets/series/lulu/s4-line.png",
+        bookPdfUrlKo: "./assets/pdfs/lulu-book-ko.pdf",
+        bookPdfFileNameKo: "컬러봄북스_애니멀랜드_루루_스토리북_190x260mm_16P_KO.pdf",
+        bookPdfUrlEn: "./assets/pdfs/lulu-book-en.pdf",
+        bookPdfFileNameEn: "ColorBomBooks_AnimalLand_Lulu_Storybook_190x260mm_16P_EN.pdf",
+        diaryPdfUrlKo: "./assets/pdfs/lulu-diary-ko.pdf",
+        diaryPdfFileNameKo: "컬러봄북스_애니멀랜드_루루_다이어리북_190x260mm_16P_KO.pdf",
+        diaryPdfUrlEn: "./assets/pdfs/lulu-diary-en.pdf",
+        diaryPdfFileNameEn: "ColorBomBooks_AnimalLand_Lulu_DiaryBook_190x260mm_16P_EN.pdf",
+        promoVideoUrl: "./assets/videos/lulu-promo.mp4",
+        promoVideoFileNameKo: "컬러봄북스_애니멀랜드_루루_홍보영상_KO.mp4",
+        promoVideoFileNameEn: "ColorBomBooks_AnimalLand_Lulu_PromoVideo_EN.mp4",
+        promoVideoTitleKo: "루루 공식 홍보영상 — 컬러봄북스 / 애니멀랜드",
+        promoVideoTitleEn: "Lulu Official Promo Video — ColorBom Books / Animal Land",
+        zipFileNameKo: "컬러봄북스_애니멀랜드_루루_전체패키지_KO.zip",
+        zipFileNameEn: "ColorBomBooks_AnimalLand_Lulu_CompleteSet_EN.zip",
+        scenes: [
+          {
+            sceneNumber: 1,
+            evenPage: "04",
+            oddPage: "05",
+            tocTitleKo: "1. 사파리 관람차 하트 인사",
+            tocTitleEn: "1. Safari Tram Heart Greeting",
+            storyKo: [
+              "사파리 관람차를 향해 긴 목을 다정하게 내밀며 반가운 하트 인사를 건네는 루루예요.",
+              "관람차에 탄 사람들도 루루의 따뜻한 눈빛에 환하게 손을 흔들며 사랑스러운 마음이 오갑니다."
+            ],
+            storyEn: [
+              "Leaning her long neck gently toward the safari tram, Lulu greets the visitors with floating hearts.",
+              "Passengers aboard wave back with warm smiles as affectionate feelings connect their hearts."
+            ],
+            colorImg: "./assets/series/lulu/s1-color.png",
+            lineImg: "./assets/series/lulu/s1-line.png"
+          },
+          {
+            sceneNumber: 2,
+            evenPage: "06",
+            oddPage: "07",
+            tocTitleKo: "2. 회전목마의 꿈",
+            tocTitleEn: "2. Dreaming of the Carousel",
+            storyKo: [
+              "다정한 인사를 나누던 그 순간, 멀리서 들려오는 오르골 멜로디에 루루의 마음이 설레기 시작해요.",
+              "반짝이는 회전목마에 올라타 봄바람처럼 우아하게 회전하는 꿈을 꾸며 발걸음을 옮깁니다."
+            ],
+            storyEn: [
+              "In that warm moment, a gentle music-box melody drifts from afar and makes Lulu's heart flutter.",
+              "She dreams of stepping onto the glowing carousel and riding as gracefully as a spring breeze."
+            ],
+            colorImg: "./assets/series/lulu/s2-color.png",
+            lineImg: "./assets/series/lulu/s2-line.png"
+          },
+          {
+            sceneNumber: 3,
+            evenPage: "08",
+            oddPage: "09",
+            tocTitleKo: "3. 행복한 회전목마",
+            tocTitleEn: "3. Riding the Carousel with Joy",
+            storyKo: [
+              "키가 크고 목이 길어 회전목마 지붕 아래에서 머리를 살짝 구부린 채 타야 하지만 괜찮아요.",
+              "조금 숙인 그 자세마저도 꿈꾸던 회전목마 위에 있다는 사실만으로 루루는 세상을 다 가진 듯 행복합니다."
+            ],
+            storyEn: [
+              "Because of her tall neck, Lulu has to bend her head gently beneath the carousel roof as it spins.",
+              "Yet even that slightly bowed posture feels like pure happiness simply because her carousel dream came true."
+            ],
+            colorImg: "./assets/series/lulu/s3-color.png",
+            lineImg: "./assets/series/lulu/s3-line.png"
+          },
+          {
+            sceneNumber: 4,
+            evenPage: "10",
+            oddPage: "11",
+            tocTitleKo: "4. 매점과 최애 기린 츄러스",
+            tocTitleEn: "4. Sweet Shop & Giraffe-Shaped Churros",
+            storyKo: [
+              "회전목마에서 내려 고소한 계피 향기를 따라 도착한 매점 앞에 루루의 최애 간식이 기다리고 있어요.",
+              "루루를 쏙 빼닮은 귀여운 기린 모양 츄러스는 보기만 해도 미소가 지어지는 달콤한 선물입니다."
+            ],
+            storyEn: [
+              "Following the warm scent of cinnamon to the snack shop, Lulu finds her favorite giraffe-shaped churros waiting for her.",
+              "Shaped just like Lulu herself, the crispy golden treat brings an instant smile to her face."
+            ],
+            colorImg: "./assets/series/lulu/s4-color.png",
+            lineImg: "./assets/series/lulu/s4-line.png"
+          },
+          {
+            sceneNumber: 5,
+            evenPage: "12",
+            oddPage: "13",
+            tocTitleKo: "5. 달콤한 기린 츄러스",
+            tocTitleEn: "5. Savory-Sweet Churros & Heart Eyes",
+            storyKo: [
+              "따끈한 기린 츄러스를 바삭하게 한입 베어 물자, 고소하고 달콤한 설탕 향이 입안 가득 퍼져요.",
+              "기분 좋은 달콤함에 루루의 두 눈이 반짝이는 하트로 물들며 하루의 피로가 사르르 녹아내립니다."
+            ],
+            storyEn: [
+              "Taking a crispy bite of her warm giraffe-shaped churros, savory cinnamon sugar fills her mouth with bliss.",
+              "Delighted by the sweet flavor, Lulu's eyes sparkle into bright hearts as her whole body relaxes."
+            ],
+            colorImg: "./assets/series/lulu/s5-color.png",
+            lineImg: "./assets/series/lulu/s5-line.png"
+          },
+          {
+            sceneNumber: 6,
+            evenPage: "14",
+            oddPage: "15",
+            tocTitleKo: "6. 사파리의 다정한 밤",
+            tocTitleEn: "6. Gentle Safari Night & Carousel Promise",
+            storyKo: [
+              "관람이 끝난 조용한 사파리의 밤, 언젠가는 목을 구부리지 않고도 마음껏 타는 상상을 해봅니다.",
+              "내일도 다시 찾아올 회전목마의 음악 소리를 기다리며 루루는 별빛 아래에서 다정한 꿈을 꿔요."
+            ],
+            storyEn: [
+              "In the quiet safari after closing time, Lulu imagines riding freely under an open sky without bending her neck.",
+              "Knowing the carousel music will return again tomorrow, she drifts into a peaceful dream beneath the stars."
+            ],
+            colorImg: "./assets/series/lulu/s6-color.png",
+            lineImg: "./assets/series/lulu/s6-line.png"
+          }
+        ]
+      },
+      {
+        id: "char-nabo",
+        key: "nabo",
+        charShortKo: "나보",
+        charShortEn: "Nabo",
+        characterKo: "나무늘보 '나보'",
+        characterEn: "Sloth 'Nabo'",
+        pdfCoverTitleKo: "컬러봄북스 / 애니멀랜드 - 나보",
+        pdfCoverTitleEn: "ColorBom Books / Animal Land - Nabo",
+        titleKo: "애니멀랜드 : 나보의 청룡열차",
+        titleEn: "Animal Land : Nabo's Roller Coaster",
+        subtitleKo: "느릿함 속에 숨겨둔 청룡열차 맨 앞자리 오픈런과 시원한 콜라의 하루",
+        subtitleEn: "An Open-Run Dash for the Front Row & Refreshing Cola Daydreams",
+        spineColor: "#B48356",
+        coverColorImg: "./assets/series/nabo/s4-color.png",
+        coverLineImg: "./assets/series/nabo/s4-line.png",
+        bookPdfUrlKo: "./assets/pdfs/nabo-book-ko.pdf",
+        bookPdfFileNameKo: "컬러봄북스_애니멀랜드_나보_스토리북_190x260mm_16P_KO.pdf",
+        bookPdfUrlEn: "./assets/pdfs/nabo-book-en.pdf",
+        bookPdfFileNameEn: "ColorBomBooks_AnimalLand_Nabo_Storybook_190x260mm_16P_EN.pdf",
+        diaryPdfUrlKo: "./assets/pdfs/nabo-diary-ko.pdf",
+        diaryPdfFileNameKo: "컬러봄북스_애니멀랜드_나보_다이어리북_190x260mm_16P_KO.pdf",
+        diaryPdfUrlEn: "./assets/pdfs/nabo-diary-en.pdf",
+        diaryPdfFileNameEn: "ColorBomBooks_AnimalLand_Nabo_DiaryBook_190x260mm_16P_EN.pdf",
+        promoVideoUrl: "./assets/videos/nabo-promo.mp4",
+        promoVideoFileNameKo: "컬러봄북스_애니멀랜드_나보_홍보영상_KO.mp4",
+        promoVideoFileNameEn: "ColorBomBooks_AnimalLand_Nabo_PromoVideo_EN.mp4",
+        promoVideoTitleKo: "나보 공식 홍보영상 — 컬러봄북스 / 애니멀랜드",
+        promoVideoTitleEn: "Nabo Official Promo Video — ColorBom Books / Animal Land",
+        zipFileNameKo: "컬러봄북스_애니멀랜드_나보_전체패키지_KO.zip",
+        zipFileNameEn: "ColorBomBooks_AnimalLand_Nabo_CompleteSet_EN.zip",
+        scenes: [
+          {
+            sceneNumber: 1,
+            evenPage: "04",
+            oddPage: "05",
+            tocTitleKo: "1. 나무 위 평온한 낮잠",
+            tocTitleEn: "1. A Peaceful Nap on the Tree Branch",
+            storyKo: [
+              "관람석 맞은편 튼튼한 나뭇가지에 폭 안기듯 매달려 평화롭게 낮잠을 자는 나보예요.",
+              "따뜻한 햇살과 살랑이는 바람 속에서 느릿해 보이지만 마음속에는 누구보다 짜릿한 꿈이 자라고 있답니다."
+            ],
+            storyEn: [
+              "Clinging snugly to a sturdy branch opposite the viewing stands, Nabo enjoys a peaceful afternoon nap.",
+              "Bathed in warm sunlight, he looks unhurried on the outside while an exciting dream stirs within his heart."
+            ],
+            colorImg: "./assets/series/nabo/s1-color.png",
+            lineImg: "./assets/series/nabo/s1-line.png"
+          },
+          {
+            sceneNumber: 2,
+            evenPage: "06",
+            oddPage: "07",
+            tocTitleKo: "2. 맨 앞자리 오픈런 질주",
+            tocTitleEn: "2. Open-Run Dash for the Very Front Row",
+            storyKo: [
+              "드디어 기다리던 개장 시간! 청룡열차 맨 앞자리를 사수하기 위해 나보가 전속력으로 오픈런을 시작해요.",
+              "평소에는 세상에서 가장 느긋하던 발걸음에 뜨거운 열정과 설렘이 가득 실려 바람을 가릅니다."
+            ],
+            storyEn: [
+              "The gates finally open! Determined to claim the very front row of the roller coaster, Nabo dashes ahead in a bold open run.",
+              "His usually slow footsteps are suddenly filled with fiery passion and thrilling excitement."
+            ],
+            colorImg: "./assets/series/nabo/s2-color.png",
+            lineImg: "./assets/series/nabo/s2-line.png"
+          },
+          {
+            sceneNumber: 3,
+            evenPage: "08",
+            oddPage: "09",
+            tocTitleKo: "3. 청룡열차 맨 앞자리",
+            tocTitleEn: "3. Thrill of the Roller Coaster Front Seat",
+            storyKo: [
+              "꿈에 그리던 청룡열차 맨 앞자리에 앉아 하늘 높이 솟구쳤다가 거꾸로 매달리는 짜릿한 순간이에요!",
+              "모두가 눈을 질끈 감을 때도 나보는 두 팔을 활짝 벌린 채 세상에서 가장 행복한 웃음을 터뜨립니다."
+            ],
+            storyEn: [
+              "Seated proudly in the front row, Nabo soars high into the sky and loops upside down in a breathtaking rush.",
+              "Even at the dizzying peak of the loop, he raises his arms wide and wears the happiest smile in the world."
+            ],
+            colorImg: "./assets/series/nabo/s3-color.png",
+            lineImg: "./assets/series/nabo/s3-line.png"
+          },
+          {
+            sceneNumber: 4,
+            evenPage: "10",
+            oddPage: "11",
+            tocTitleKo: "4. 매점의 시원한 콜라",
+            tocTitleEn: "4. Ice-Cold Cola at the Snack Shop",
+            storyKo: [
+              "심장이 두근거리는 신나는 질주를 마치고 매점에 들러 얼음이 가득 든 시원한 콜라를 주문했어요.",
+              "땀방울을 식혀주는 청량한 얼음 소리가 나보의 오후를 더욱 상쾌하게 만들어 줍니다."
+            ],
+            storyEn: [
+              "After his exhilarating ride, Nabo stops by the snack shop and orders a tall cup of ice-cold cola.",
+              "The clinking sound of ice cubes cools down his racing heart and refreshes his sunny afternoon."
+            ],
+            colorImg: "./assets/series/nabo/s4-color.png",
+            lineImg: "./assets/series/nabo/s4-line.png"
+          },
+          {
+            sceneNumber: 5,
+            evenPage: "12",
+            oddPage: "13",
+            tocTitleKo: "5. 톡 쏘는 콜라 한 모금",
+            tocTitleEn: "5. A Fizzy Sip of Cola & Heart Eyes",
+            storyKo: [
+              "빨대로 시원한 콜라를 한 모금 들이켜자, 톡 쏘는 탄산이 입안 가득 상쾌하게 터져 올라요.",
+              "짜릿한 스릴 뒤에 찾아온 달콤하고 시원한 맛에 나보의 두 눈이 하트로 반짝이며 행복이 차오릅니다."
+            ],
+            storyEn: [
+              "With one big sip through the straw, fizzy bubbles burst refreshingly across his mouth.",
+              "Savoring the cool sweetness after a thrilling ride, Nabo's eyes sparkle into hearts as happiness brims over."
+            ],
+            colorImg: "./assets/series/nabo/s5-color.png",
+            lineImg: "./assets/series/nabo/s5-line.png"
+          },
+          {
+            sceneNumber: 6,
+            evenPage: "14",
+            oddPage: "15",
+            tocTitleKo: "6. 나무 위 내일의 상상",
+            tocTitleEn: "6. Nighttime Daydream on His Favorite Branch",
+            storyKo: [
+              "관람이 끝난 밤, 다시 익숙한 나뭇가지에 편안하게 매달린 나보는 오늘의 바람 소리를 떠올려요.",
+              "짜릿했던 청룡열차와 톡 쏘는 콜라의 맛을 내일도 다시 즐길 상상을 하며 기분 좋게 잠이 듭니다."
+            ],
+            storyEn: [
+              "Back on his familiar tree branch after closing time, Nabo fondly recalls the rushing wind from earlier today.",
+              "Imagining that he will enjoy the roller coaster thrill and fizzy cola all over again tomorrow, he falls fast asleep."
+            ],
+            colorImg: "./assets/series/nabo/s6-color.png",
+            lineImg: "./assets/series/nabo/s6-line.png"
+          }
+        ]
+      },
+      {
+        id: "char-leo",
+        key: "leo",
+        charShortKo: "레오",
+        charShortEn: "Leo",
+        characterKo: "사자 '레오'",
+        characterEn: "Lion 'Leo'",
+        pdfCoverTitleKo: "컬러봄북스 / 애니멀랜드 - 레오",
+        pdfCoverTitleEn: "ColorBom Books / Animal Land - Leo",
+        titleKo: "애니멀랜드 : 레오의 유령의 집",
+        titleEn: "Animal Land : Leo's Haunted House",
+        subtitleKo: "멋진 갈기의 설렘과 유령의 집 대소동을 넘어 달콤한 솜사탕으로 완성된 하루",
+        subtitleEn: "Fluffy Mane, Haunted House Thrills & Cotton Candy Courage",
+        spineColor: "#745E4D",
+        coverColorImg: "./assets/series/leo/s4-color.png",
+        coverLineImg: "./assets/series/leo/s4-line.png",
+        bookPdfUrlKo: "./assets/pdfs/leo-book-ko.pdf",
+        bookPdfFileNameKo: "컬러봄북스_애니멀랜드_레오_스토리북_190x260mm_16P_KO.pdf",
+        bookPdfUrlEn: "./assets/pdfs/leo-book-en.pdf",
+        bookPdfFileNameEn: "ColorBomBooks_AnimalLand_Leo_Storybook_190x260mm_16P_EN.pdf",
+        diaryPdfUrlKo: "./assets/pdfs/leo-diary-ko.pdf",
+        diaryPdfFileNameKo: "컬러봄북스_애니멀랜드_레오_다이어리북_190x260mm_16P_KO.pdf",
+        diaryPdfUrlEn: "./assets/pdfs/leo-diary-en.pdf",
+        diaryPdfFileNameEn: "ColorBomBooks_AnimalLand_Leo_DiaryBook_190x260mm_16P_EN.pdf",
+        promoVideoUrl: "./assets/videos/leo-promo.mp4",
+        promoVideoFileNameKo: "컬러봄북스_애니멀랜드_레오_홍보영상_KO.mp4",
+        promoVideoFileNameEn: "ColorBomBooks_AnimalLand_Leo_PromoVideo_EN.mp4",
+        promoVideoTitleKo: "레오 공식 홍보영상 — 컬러봄북스 / 애니멀랜드",
+        promoVideoTitleEn: "Leo Official Promo Video — ColorBom Books / Animal Land",
+        zipFileNameKo: "컬러봄북스_애니멀랜드_레오_전체패키지_KO.zip",
+        zipFileNameEn: "ColorBomBooks_AnimalLand_Leo_CompleteSet_EN.zip",
+        scenes: [
+          {
+            sceneNumber: 1,
+            evenPage: "04",
+            oddPage: "05",
+            tocTitleKo: "1. 달콤한 갈기와 속삭임",
+            tocTitleEn: "1. Fluffy Mane & Admiring Whispers",
+            storyKo: [
+              "구름처럼 풍성하고 멋진 갈기를 뽐내며 따스한 햇살 아래 앉아 있는 사자 레오예요.",
+              "지나가는 사람들이 멋지고 용감해 보인다고 속삭이는 소리에 어깨가 으쓱해지며 달콤한 꿈이 시작됩니다."
+            ],
+            storyEn: [
+              "Leo sits beneath the warm sun, proudly showing off his cloud-soft, golden mane.",
+              "Hearing visitors whisper about how brave and cool he looks, his heart swells and a lively dream begins."
+            ],
+            colorImg: "./assets/series/leo/s1-color.png",
+            lineImg: "./assets/series/leo/s1-line.png"
+          },
+          {
+            sceneNumber: 2,
+            evenPage: "06",
+            oddPage: "07",
+            tocTitleKo: "2. 유령의 집 랜턴과 입장",
+            tocTitleEn: "2. Lantern Light Inside the Haunted House",
+            storyKo: [
+              "용기를 내어 작은 랜턴 하나를 들고 유령의 집 문턱을 졸린 눈으로 들어선 순간이에요!",
+              "어둑한 복도에서 오싹한 기운이 스치자마자 레오의 풍성한 갈기털이 전기에 감전된 듯 쭈뼛쭈뼛 솟아오릅니다."
+            ],
+            storyEn: [
+              "Carrying a glowing lantern, sleepy Leo steps into the shadowy hallway of the haunted house.",
+              "The very instant a spooky chill brushes past him, his fluffy mane bristles straight up as if zapped by electricity."
+            ],
+            colorImg: "./assets/series/leo/s2-color.png",
+            lineImg: "./assets/series/leo/s2-line.png"
+          },
+          {
+            sceneNumber: 3,
+            evenPage: "08",
+            oddPage: "09",
+            tocTitleKo: "3. 혼비백산 유령의 집 탈출",
+            tocTitleEn: "3. Scared-Silly Leap Out of the Mansion",
+            storyKo: [
+              "깜짝 놀란 레오가 혼비백산하여 유령의 집 정문을 박차고 밖으로 한달음에 뛰쳐나왔어요!",
+              "“나 살려라!” 외치며 두 발이 땅에 닿지도 않을 만큼 허공을 날아 도망치는 모습마저 미워할 수 없이 귀여워요."
+            ],
+            storyEn: [
+              "Startled out of his wits, Leo bursts through the haunted mansion doors in one giant leap!",
+              "Shouting “Save me!”, he practically flies across the path with his paws high off the ground in an adorably frantic escape."
+            ],
+            colorImg: "./assets/series/leo/s3-color.png",
+            lineImg: "./assets/series/leo/s3-line.png"
+          },
+          {
+            sceneNumber: 4,
+            evenPage: "10",
+            oddPage: "11",
+            tocTitleKo: "4. 매점과 최애 솜사탕",
+            tocTitleEn: "4. Finding Comfort at the Cotton Candy Shop",
+            storyKo: [
+              "쿵쾅거리는 가슴을 쓸어내리며 걸음을 멈춘 곳은 달콤한 설탕 향기가 가득한 매점 앞이에요.",
+              "놀란 마음을 달래줄 레오의 최애 간식, 폭신폭신한 구름 모양 솜사탕을 두 손으로 소중히 받아 듭니다."
+            ],
+            storyEn: [
+              "Catching his breath and calming his pounding heart, Leo arrives at the sweet-scented snack shop.",
+              "To soothe his spooked nerves, he eagerly reaches for his favorite treat—a cloud-fluffy pastel cotton candy."
+            ],
+            colorImg: "./assets/series/leo/s4-color.png",
+            lineImg: "./assets/series/leo/s4-line.png"
+          },
+          {
+            sceneNumber: 5,
+            evenPage: "12",
+            oddPage: "13",
+            tocTitleKo: "5. 사르르 녹는 달콤 솜사탕",
+            tocTitleEn: "5. Melting Cotton Candy & Sparkling Heart Eyes",
+            storyKo: [
+              "커다란 솜사탕을 크게 한입 베어 물자, 아까의 무서움이 달콤함 속에 눈 녹듯 사르르 사라져요.",
+              "입안 가득 퍼지는 부드러운 단맛에 레오의 두 눈이 귀여운 하트로 반짝이며 다시 미소를 되찾습니다."
+            ],
+            storyEn: [
+              "With one big bite of cotton candy, all his earlier fright melts away into soft sugary sweetness.",
+              "Comforted by the gentle flavor, Leo's eyes sparkle into bright hearts and his warm smile returns."
+            ],
+            colorImg: "./assets/series/leo/s5-color.png",
+            lineImg: "./assets/series/leo/s5-line.png"
+          },
+          {
+            sceneNumber: 6,
+            evenPage: "14",
+            oddPage: "15",
+            tocTitleKo: "6. 용기 있는 다짐과 달콤한 꿈",
+            tocTitleEn: "6. A Brave Promise & Cotton Candy Dreams",
+            storyKo: [
+              "관람이 끝난 고요한 초원 위에서 레오는 다음번엔 유령의 집을 꼭 씩씩하게 통과하리라 다짐해 봅니다.",
+              "포근한 갈기를 베개 삼아 누운 레오는 솜사탕처럼 달콤하고 용기 가득한 꿈을 다시 꿔봅니다."
+            ],
+            storyEn: [
+              "Resting on the quiet meadow after closing time, Leo promises himself that next time he will walk through the haunted house bravely.",
+              "Resting his cheek against his soft mane, he drifts back into a dream as sweet and fluffy as cotton candy."
+            ],
+            colorImg: "./assets/series/leo/s6-color.png",
+            lineImg: "./assets/series/leo/s6-line.png"
+          }
+        ]
+      }
+    ];
+
+    // ============================================================================
+    // 디지털 PDF 전용 결제 결과물 2종 (PDF 전용)
+    // ============================================================================
+    const CHECKOUT_LIBRARY_ITEMS = [
+      {
+        id: "item-storybook-pdf",
+        category: "book",
+        format: "pdf",
+        numLabel: "1)",
+        badgeKo: "디지털 PDF · 즉시 다운로드",
+        badgeEn: "Digital PDF · Instant Download",
+        titleKo: "스토리북(선화 도안) PDF 다운로드",
+        titleEn: "Storybook Line-Art PDF Download",
+        sizeKo: "190mm × 260mm (일반 공책·노트 크기) · 총 16페이지 · 300DPI",
+        sizeEn: "190mm × 260mm (Standard Notebook Size) · 16 Pages · 300DPI",
+        descKo: "고해상도 스토리북 PDF 파일(좌측 선화 도안 + 우측 채색 참고 원화·이야기) + 공식 홍보영상(MP4) 즉시 다운로드",
+        descEn: "High-res Storybook PDF (left line-art + right reference art & full story) + Official Promo Video (MP4) instant download",
+        singlePriceKrw: 5900,
+        singlePriceUsd: "5.00",
+        all4PriceKrw: 14900,
+        all4PriceUsd: "12.00",
+        isPhysical: false
+      },
+      {
+        id: "item-diary-pdf",
+        category: "diary",
+        format: "pdf",
+        numLabel: "2)",
+        badgeKo: "디지털 PDF · 즉시 다운로드",
+        badgeEn: "Digital PDF · Instant Download",
+        titleKo: "다이어리북 PDF 다운로드",
+        titleEn: "Diary Book PDF Download",
+        sizeKo: "190mm × 260mm (일반 공책·노트 크기) · 총 16페이지 · 300DPI",
+        sizeEn: "190mm × 260mm (Standard Notebook Size) · 16 Pages · 300DPI",
+        descKo: "고해상도 다이어리북 PDF 파일(좌측 선화 도안 + 우측 원화·이야기·날짜·기분·일기 줄노트) + 공식 홍보영상(MP4) 즉시 다운로드",
+        descEn: "High-res Diary Book PDF (left line-art + right reference art, story, date, mood & lined diary note) + Promo Video (MP4) instant download",
+        singlePriceKrw: 6900,
+        singlePriceUsd: "5.50",
+        all4PriceKrw: 17900,
+        all4PriceUsd: "14.50",
+        isPhysical: false
+      }
+    ];
+
+    function ProtectedImage({ src, alt, className = "" }) {
+      return (
+        <div
+          onContextMenu={(e) => e.preventDefault()}
+          onClick={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          className={`relative select-none overflow-hidden ${className}`}
+        >
+          <img
+            src={src}
+            alt={alt}
+            draggable="false"
+            className="w-full h-full object-contain pointer-events-none select-none"
+          />
+          <div className="absolute inset-0 z-10 bg-transparent" />
+        </div>
+      );
+    }
+
+    // 현실적인 4가지 결과물 미리보기 목업 컴포넌트 ('위쪽에 그림 / 아래쪽에 글자' 카드 상단 비주얼)
+    function DeliverableRealisticPreview({ item, charObj, isAll4, lang, compact = false }) {
+      const t = (ko, en) => (lang === "ko" ? ko : en);
+      const sampleScene = charObj.scenes[0];
+
+      if (compact) {
+        return (
+          <div className="w-24 sm:w-28 shrink-0 flex flex-col items-center justify-center">
+            <div className="w-full h-24 rounded-xl bg-paper-50 border border-paper-300 p-1.5 flex items-center justify-center">
+              <img
+                src={charObj.coverColorImg}
+                alt=""
+                className="w-full h-full object-contain"
+              />
+            </div>
+          </div>
+        );
+      }
+
+      return (
+        <div className="w-full rounded-xl bg-paper-50 border border-paper-200 p-3 flex flex-col justify-between text-center h-48 sm:h-52">
+          <span className="text-xs font-extrabold text-cocoa-800 truncate block">
+            {isAll4
+              ? t("컬러봄북스 / 애니멀랜드 - 4종 세트", "ColorBom Books - All 4 Set")
+              : t(charObj.pdfCoverTitleKo, charObj.pdfCoverTitleEn)}
+          </span>
+
+          {item.format === "pdf" ? (
+            /* 디지털 PDF 결과물: 좌측 선화 + 우측 원화/다이어리 양면 출력 미리보기 */
+            <div className="my-auto py-1.5 flex items-center justify-center gap-2 h-28">
+              <div className="w-20 h-26 bg-white border border-paper-300 rounded-lg p-1 shadow-2xs flex items-center justify-center">
+                <img
+                  src={sampleScene.lineImg}
+                  alt=""
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="w-20 h-26 bg-[#FDF6EC] border border-paper-300 rounded-lg p-1 shadow-2xs flex flex-col justify-between">
+                <img
+                  src={sampleScene.colorImg}
+                  alt=""
+                  className="w-full h-3/5 object-contain bg-white rounded-xs"
+                />
+                <div className="space-y-0.5 px-0.5 pb-0.5">
+                  <div className="h-0.5 bg-cocoa-700/40 rounded" />
+                  <div className="h-0.5 bg-paper-300 rounded" />
+                  <div className="h-0.5 bg-paper-300 rounded" />
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* 실물 도서 결과물: 책등(Spine)과 도화지 제본 느낌을 살린 상단 이미지 */
+            <div className="my-auto py-1 flex items-center justify-center h-28">
+              <div className="relative w-24 h-28 rounded-r-lg rounded-l-xs bg-white border border-cocoa-800/30 shadow-md flex flex-col justify-between p-1.5 overflow-hidden">
+                <div
+                  className="absolute left-0 top-0 bottom-0 w-2"
+                  style={{ backgroundColor: charObj.spineColor }}
+                />
+                <img
+                  src={charObj.coverColorImg}
+                  alt=""
+                  className="w-full h-20 object-contain my-auto pl-1.5"
+                />
+              </div>
+            </div>
+          )}
+
+          <span
+            style={{
+              backgroundColor: charObj.spineColor
+            }}
+            className="text-xs font-extrabold text-white rounded-full py-1 px-3 mx-auto whitespace-nowrap"
+          >
+            {item.category === "diary"
+              ? t("다이어리북 PDF", "Diary Book PDF")
+              : t("스토리북 PDF", "Storybook PDF")}
+          </span>
+        </div>
+      );
+    }
+
+    // ============================================================================
+    // MAIN APPLICATION
+    // ============================================================================
+    function App() {
+      const [lang, setLang] = useState("ko");
+      const t = (ko, en) => (lang === "ko" ? ko : en);
+
+      // Page 1 clean autoplay video ref
+      const page1VideoRef = useRef(null);
+      useEffect(() => {
+        if (page1VideoRef.current) {
+          page1VideoRef.current.controls = false;
+          const p = page1VideoRef.current.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      }, []);
+
+      // 2 Core Axes: 'diary' (다이어리북) | 'book' (스토리북)
+      const [bookViewMode, setBookViewMode] = useState("diary");
+      const [activeCharKey, setActiveCharKey] = useState("bomi");
+      const [spreadIdx, setSpreadIdx] = useState(0); // 0: 표지·목차(1p~3p), 1..6: 1~6장(4p~15p), 7: 마지막 페이지(16p 전체 구성 안내)
+      const [turnKey, setTurnKey] = useState(0);
+
+      // Promo Video Modal State
+      const [showPromoModal, setShowPromoModal] = useState(false);
+      const [activePromoCharKey, setActivePromoCharKey] = useState("bomi");
+
+      // Checkout State:
+      // Horizontal Character/Set Bar: 'bomi' | 'lulu' | 'nabo' | 'leo' | 'all'
+      const [checkoutCharScope, setCheckoutCharScope] = useState("bomi");
+      // Vertical Deliverable Library Item: 'item-storybook-pdf' | 'item-storybook-physical' | 'item-diary-pdf' | 'item-diary-physical'
+      const [checkoutItemId, setCheckoutItemId] = useState("item-diary-pdf");
+      const [paidReceipts, setPaidReceipts] = useState({});
+      const [shippingSubmittedMap, setShippingSubmittedMap] = useState({});
+      const [shippingName, setShippingName] = useState("");
+      const [shippingPhone, setShippingPhone] = useState("");
+      const [shippingAddress, setShippingAddress] = useState("");
+
+      // Modals & Toast
+      const [showGuideModal, setShowGuideModal] = useState(false);
+      const [currentUser, setCurrentUser] = useState(null);
+      const [showAuthModal, setShowAuthModal] = useState(false);
+      const [authMode, setAuthMode] = useState("login");
+      const [authName, setAuthName] = useState("");
+      const [authEmail, setAuthEmail] = useState("");
+      const [authPassword, setAuthPassword] = useState("");
+      const [toastMsg, setToastMsg] = useState("");
+
+      const activeCharObj = useMemo(
+        () => SERIES_CATALOG.find((b) => b.key === activeCharKey) || SERIES_CATALOG[0],
+        [activeCharKey]
+      );
+
+      const activePromoObj = useMemo(
+        () => SERIES_CATALOG.find((b) => b.key === activePromoCharKey) || SERIES_CATALOG[0],
+        [activePromoCharKey]
+      );
+
+      const selectedCheckoutItem = useMemo(
+        () =>
+          CHECKOUT_LIBRARY_ITEMS.find((item) => item.id === checkoutItemId) ||
+          CHECKOUT_LIBRARY_ITEMS[2],
+        [checkoutItemId]
+      );
+
+      const selectedCheckoutCharacters = useMemo(() => {
+        if (checkoutCharScope === "all") return SERIES_CATALOG;
+        return SERIES_CATALOG.filter((b) => b.key === checkoutCharScope);
+      }, [checkoutCharScope]);
+
+      const previewCharForCheckout = selectedCheckoutCharacters[0] || SERIES_CATALOG[0];
+
+      // 1:1 Synchronized Price for current selection (Strictly ₩ in KO, $ in EN)
+      const currentPriceKrw =
+        checkoutCharScope === "all"
+          ? selectedCheckoutItem.all4PriceKrw
+          : selectedCheckoutItem.singlePriceKrw;
+      const currentPriceUsd =
+        checkoutCharScope === "all"
+          ? selectedCheckoutItem.all4PriceUsd
+          : selectedCheckoutItem.singlePriceUsd;
+
+      const formatPrice = (krw, usd) =>
+        lang === "ko" ? `₩${krw.toLocaleString()}` : `$${usd}`;
+
+      const currentCheckoutKey = `${selectedCheckoutItem.id}__${checkoutCharScope}`;
+      const currentPaidReceipt =
+        paidReceipts[currentCheckoutKey] ||
+        paidReceipts[`${selectedCheckoutItem.id}__all`] ||
+        null;
+      const isCurrentCheckoutPaid = Boolean(currentPaidReceipt);
+
+      const triggerToast = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(""), 3600);
+      };
+
+      const scrollToSection = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      const flipToSpread = (nextIdx) => {
+        setTurnKey((k) => k + 1);
+        setSpreadIdx(nextIdx);
+      };
+
+      const jumpToCheckoutFromViewer = () => {
+        setCheckoutCharScope(activeCharObj.key);
+        setCheckoutItemId(
+          bookViewMode === "diary" ? "item-diary-pdf" : "item-storybook-pdf"
+        );
+        scrollToSection("section-checkout");
+      };
+
+      // 토스페이먼츠 등 외부 PG 리다이렉트 복귀 시(?paymentStatus=success&itemId=...&charScope=...) 자동 잠금 해제 지원
+      useEffect(() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("paymentStatus") === "success") {
+            const retItemId = params.get("itemId") || "item-diary-pdf";
+            const retScope = params.get("charScope") || "bomi";
+            const retOrderId = params.get("orderId") || `CB-${Date.now().toString().slice(-6)}`;
+            const key = `${retItemId}__${retScope}`;
+            setCheckoutItemId(retItemId);
+            setCheckoutCharScope(retScope);
+            setPaidReceipts((prev) => ({
+              ...prev,
+              [key]: {
+                orderId: retOrderId,
+                paidAt: new Date().toLocaleString("ko-KR"),
+                itemId: retItemId,
+                charScope: retScope,
+                paidPrice: "PG Approved"
+              }
+            }));
+          }
+        } catch (_) {}
+      }, []);
+
+      const handlePayNow = () => {
+        const orderPayload = {
+          orderId: `CB-${Date.now().toString().slice(-6)}`,
+          orderName: `${selectedCheckoutItem.titleKo} (${
+            checkoutCharScope === "all" ? "4종 전체 세트" : previewCharForCheckout.charShortKo
+          })`,
+          paidAt: new Date().toLocaleString(lang === "ko" ? "ko-KR" : "en-US"),
+          itemId: selectedCheckoutItem.id,
+          charScope: checkoutCharScope,
+          amountKrw: currentPriceKrw,
+          amountUsd: currentPriceUsd,
+          displayPrice: formatPrice(currentPriceKrw, currentPriceUsd),
+          customerName: currentUser ? currentUser.name : "컬러봄 독자",
+          customerEmail: currentUser ? currentUser.email : "",
+          isPhysical: selectedCheckoutItem.isPhysical
+        };
+
+        requestCollabomPayment(
+          orderPayload,
+          (receipt) => {
+            setPaidReceipts((prev) => ({
+              ...prev,
+              [currentCheckoutKey]: receipt
+            }));
+            triggerToast(
+              t(
+                `✓ [${selectedCheckoutItem.titleKo}] 결제 완료! 아래에서 PDF를 바로 다운로드하세요.`,
+                `✓ Payment complete for [${selectedCheckoutItem.titleEn}]. Download your PDF right below.`
+              )
+            );
+          },
+          () => {
+            triggerToast(
+              t("결제가 취소되었거나 중단되었습니다.", "Payment was cancelled or interrupted.")
+            );
+          }
+        );
+      };
+
+      // Download category-specific All-4 ZIP (Only the chosen category: Storybook PDFs or Diary Book PDFs, never mixed)
+      const downloadSelectedCategoryAll4Zip = (category, targetLang = downloadLang) => {
+        const isKo = targetLang === "ko";
+        const isDiary = category === "diary";
+        const entries = [];
+        for (const bk of SERIES_CATALOG) {
+          entries.push({
+            url: isDiary
+              ? isKo
+                ? bk.diaryPdfUrlKo
+                : bk.diaryPdfUrlEn
+              : isKo
+              ? bk.bookPdfUrlKo
+              : bk.bookPdfUrlEn,
+            name: isDiary
+              ? isKo
+                ? bk.diaryPdfFileNameKo
+                : bk.diaryPdfFileNameEn
+              : isKo
+              ? bk.bookPdfFileNameKo
+              : bk.bookPdfFileNameEn
+          });
+        }
+        const fname = isDiary
+          ? isKo
+            ? "컬러봄북스_애니멀랜드_4종전체세트_다이어리북_190x260mm_16P_KO.zip"
+            : "ColorBomBooks_AnimalLand_All4_DiaryBook_190x260mm_16P_EN.zip"
+          : isKo
+          ? "컬러봄북스_애니멀랜드_4종전체세트_스토리북_190x260mm_16P_KO.zip"
+          : "ColorBomBooks_AnimalLand_All4_Storybook_190x260mm_16P_EN.zip";
+        triggerToast(
+          t(
+            `✓ 4종 전체 세트 ${isDiary ? "다이어리북" : "색칠책(스토리북)"} (${isKo ? "한국어판 KO" : "영문판 EN"}) ZIP 다운로드: ${fname}`,
+            `✓ Downloading All-4 ${isDiary ? "Diary Book" : "Storybook"} Set (${isKo ? "Korean KO" : "English EN"}): ${fname}`
+          )
+        );
+        buildAndDownloadBrowserZip(entries, fname);
+      };
+
+      // Language-aware PDF & ZIP download helpers (Supports direct KO/EN choice at download time!)
+      const [downloadLang, setDownloadLang] = useState("ko");
+      useEffect(() => {
+        setDownloadLang(lang);
+      }, [lang]);
+
+      const downloadCharacterPdf = (charObj, category, targetLang = downloadLang) => {
+        const useKo = targetLang === "ko";
+        if (category === "diary") {
+          const url = useKo ? charObj.diaryPdfUrlKo : charObj.diaryPdfUrlEn;
+          const fname = useKo ? charObj.diaryPdfFileNameKo : charObj.diaryPdfFileNameEn;
+          triggerDirectFileDownload(url, fname);
+          triggerToast(
+            t(
+              `✓ [${charObj.charShortKo}] 다이어리북 (${useKo ? "한국어판 KO" : "영문판 EN"}) 다운로드 시작: ${fname}`,
+              `✓ Downloading [${charObj.charShortEn}] Diary Book (${useKo ? "Korean KO" : "English EN"}): ${fname}`
+            )
+          );
+        } else {
+          const url = useKo ? charObj.bookPdfUrlKo : charObj.bookPdfUrlEn;
+          const fname = useKo ? charObj.bookPdfFileNameKo : charObj.bookPdfFileNameEn;
+          triggerDirectFileDownload(url, fname);
+          triggerToast(
+            t(
+              `✓ [${charObj.charShortKo}] 스토리북 (${useKo ? "한국어판 KO" : "영문판 EN"}) 다운로드 시작: ${fname}`,
+              `✓ Downloading [${charObj.charShortEn}] Storybook (${useKo ? "Korean KO" : "English EN"}): ${fname}`
+            )
+          );
+        }
+      };
+
+      const downloadCharacterZip = (charObj, targetLang = downloadLang) => {
+        const isKo = targetLang === "ko";
+        const entries = [
+          {
+            url: isKo ? charObj.diaryPdfUrlKo : charObj.diaryPdfUrlEn,
+            name: isKo ? charObj.diaryPdfFileNameKo : charObj.diaryPdfFileNameEn
+          },
+          {
+            url: isKo ? charObj.bookPdfUrlKo : charObj.bookPdfUrlEn,
+            name: isKo ? charObj.bookPdfFileNameKo : charObj.bookPdfFileNameEn
+          },
+          {
+            url: charObj.promoVideoUrl,
+            name: isKo ? charObj.promoVideoFileNameKo : charObj.promoVideoFileNameEn
+          }
+        ];
+        const fname = isKo ? charObj.zipFileNameKo : charObj.zipFileNameEn;
+        triggerToast(
+          t(
+            `✓ [${charObj.charShortKo}] 전체 패키지(${isKo ? "한국어판 KO" : "영문판 EN"}) 압축 다운로드: ${fname}`,
+            `✓ Downloading [${charObj.charShortEn}] Complete Package (${isKo ? "Korean KO" : "English EN"}): ${fname}`
+          )
+        );
+        buildAndDownloadBrowserZip(entries, fname);
+      };
+
+      const downloadAll4Zip = (targetLang = downloadLang) => {
+        const isKo = targetLang === "ko";
+        const entries = [];
+        for (const bk of SERIES_CATALOG) {
+          entries.push({
+            url: isKo ? bk.diaryPdfUrlKo : bk.diaryPdfUrlEn,
+            name: isKo ? bk.diaryPdfFileNameKo : bk.diaryPdfFileNameEn
+          });
+          entries.push({
+            url: isKo ? bk.bookPdfUrlKo : bk.bookPdfUrlEn,
+            name: isKo ? bk.bookPdfFileNameKo : bk.bookPdfFileNameEn
+          });
+        }
+        const fname = isKo ? ALL_4_ZIP_KO_FILENAME : ALL_4_ZIP_EN_FILENAME;
+        triggerToast(
+          t(
+            `✓ 4종 전체 세트(${isKo ? "한국어판 KO" : "영문판 EN"}) 압축 다운로드 시작: ${fname}`,
+            `✓ Downloading All-4 Complete Set (${isKo ? "Korean KO" : "English EN"}): ${fname}`
+          )
+        );
+        buildAndDownloadBrowserZip(entries, fname);
+      };
+
+      const handleAuthSubmit = (e) => {
+        e.preventDefault();
+        const displayName =
+          authName.trim() ||
+          (authEmail ? authEmail.split("@")[0] : t("컬러봄 독자", "Collabom Reader"));
+        setCurrentUser({ name: displayName, email: authEmail });
+        setShowAuthModal(false);
+        triggerToast(t(`환영합니다, ${displayName}님.`, `Welcome, ${displayName}.`));
+      };
+
+      // Compact Quick-Checkout Bar (디지털 PDF 전용)
+      const renderViewerBottomQuickCheckoutBoxes = () => {
+        const isDiary = bookViewMode === "diary";
+        const pdfPriceKrw = isDiary ? 7900 : 6900;
+        const pdfPriceUsd = isDiary ? "6.20" : "5.50";
+
+        return (
+          <div className="pt-4 border-t border-paper-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-paper-50/90 rounded-2xl px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-cocoa-900 text-white text-xs font-extrabold">
+                {t(activeCharObj.charShortKo, activeCharObj.charShortEn)} ·{" "}
+                {isDiary ? t("다이어리북", "Diary Book") : t("색칠책(스토리북)", "Storybook")}
+              </span>
+              <span className="text-xs sm:text-sm font-extrabold text-cocoa-900">
+                {t("지금 보신 구성을 PDF 결제창에서 바로 열기", "Open this edition in PDF Checkout")}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => jumpToCheckoutFromViewer("pdf")}
+                className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap"
+              >
+                {t(
+                  `📄 PDF 다운로드 (${formatPrice(pdfPriceKrw, pdfPriceUsd)}) ↓`,
+                  `📄 PDF Download (${formatPrice(pdfPriceKrw, pdfPriceUsd)}) ↓`
+                )}
+              </button>
+            </div>
+          </div>
+        );
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col pb-10">
+          {/* ====================================================================
+              [1. 상단 로고 및 내비게이션 바 컴팩트 한 줄 높이로 축소]
+             ==================================================================== */}
+          <header className="sticky top-0 z-40 bg-paper-50/95 backdrop-blur-md border-b border-paper-300 shadow-2xs">
+            <div className="max-w-6xl mx-auto px-3 sm:px-6 h-10 sm:h-11 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+              <a
+                href="#section-home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("section-home");
+                }}
+                className="flex items-center gap-1.5 shrink-0"
+              >
+                <BrandLogo size="nav" />
+              </a>
+
+              <nav className="flex items-center gap-0.5 sm:gap-1 text-xs font-bold text-cocoa-900 whitespace-nowrap shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("section-home")}
+                  className="px-2 py-0.5 rounded-md hover:bg-paper-100 transition-colors whitespace-nowrap"
+                >
+                  {t("홈", "Home")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("section-books")}
+                  className="px-2 py-0.5 rounded-md hover:bg-paper-100 transition-colors whitespace-nowrap"
+                >
+                  {t("컬러봄북스", "ColorBom Books")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection("section-checkout")}
+                  className="px-2 py-0.5 rounded-md font-extrabold text-blush-600 hover:bg-blush-50 transition-colors whitespace-nowrap"
+                >
+                  {t("결제창", "Checkout")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthMode("login");
+                    setShowAuthModal(true);
+                  }}
+                  className="px-2 py-0.5 rounded-md hover:bg-paper-100 transition-colors whitespace-nowrap"
+                >
+                  {currentUser ? currentUser.name : t("로그인", "Log In")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => setLang((l) => (l === "ko" ? "en" : "ko"))}
+                  className="px-2 py-0.5 rounded-md bg-cocoa-900 hover:bg-cocoa-800 text-white text-[11px] font-extrabold transition-colors whitespace-nowrap"
+                >
+                  {t("한·영 전환", "EN / KO")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => setShowPromoModal(true)}
+                  className="px-2 py-0.5 rounded-md bg-paper-100 hover:bg-paper-200 text-cocoa-900 font-extrabold transition-colors whitespace-nowrap"
+                >
+                  {t("홍보영상", "Promo Videos")}
+                </button>
+                <span className="text-paper-300 text-[11px] select-none">|</span>
+                <button
+                  type="button"
+                  onClick={() => setShowGuideModal(true)}
+                  className="px-2 py-0.5 rounded-md text-cocoa-800 hover:bg-paper-100 transition-colors whitespace-nowrap"
+                >
+                  {t("이용가이드", "User Guide")}
+                </button>
+              </nav>
+            </div>
+          </header>
+
+          {toastMsg && (
+            <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-cocoa-900 text-paper-50 text-xs sm:text-sm font-bold shadow-xl max-w-xl w-[92vw] sm:w-auto text-center break-all sm:break-keep">
+              {toastMsg}
+            </div>
+          )}
+
+          <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-12">
+            {/* ==================================================================
+                [1페이지 영역: 메인 영상 + 텍스트 타이틀 + 한 줄 설명]
+               ================================================================== */}
+            <section id="section-home" className="scroll-mt-20 space-y-6 text-center">
+              <div className="rounded-3xl overflow-hidden bg-paper-100 border-2 border-paper-300 shadow-lg max-w-5xl mx-auto aspect-video relative">
+                <video
+                  ref={page1VideoRef}
+                  src={PAGE1_MAIN_VIDEO_URL}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  disablePictureInPicture
+                  controlsList="nodownload nofullscreen noremoteplayback"
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="page1-clean-video w-full h-full object-cover pointer-events-none select-none block"
+                />
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                <h1 className="font-story text-3xl sm:text-5xl font-extrabold text-cocoa-900 tracking-tight">
+                  {t("컬러봄북스 / 애니멀랜드", "ColorBom Books / Animal Land")}
+                </h1>
+                <p className="font-story text-lg sm:text-2xl font-bold text-cocoa-700">
+                  {t(
+                    "애니멀랜드의 하루를 함께 색칠해보아요",
+                    "Let's color a day in Animal Land together"
+                  )}
+                </p>
+              </div>
+            </section>
+
+            {/* ==================================================================
+                [다이어리북 & 스토리북 2가지 축 중심 라이브러리 및 책 펼침 뷰]
+                - 상단 선택 상자를 더 크고 굵게 ('다이어리북' / '스토리북' 2가지 중심)
+                - 4종(보미·루루·나보·레오) 모두 다이어리북과 스토리북 이야기 100% 동일 통일 및 풍성한 줄거리 반영
+                - 사이즈 표기 옆에 '190mm × 260mm (일반 공책·노트 크기)' 일상 예시 병기
+                - '이전 장 / 다음 장' 바로 아래에 2개 선택 상자(PDF / 실물) 배치 → 클릭 시 해당 결제창 바로 연결
+               ================================================================== */}
+            <section id="section-books" className="scroll-mt-20 space-y-8">
+              <div className="bg-paper-100/80 rounded-[2rem] p-6 sm:p-10 border-2 border-paper-200 space-y-8">
+                {/* 상단 헤더 */}
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b-2 border-paper-200 pb-5">
+                  <div className="space-y-1.5">
+                    <span className="text-xs sm:text-sm font-extrabold tracking-wider text-sage-700 block">
+                      {t(
+                        "컬러봄북스 · 애니멀랜드 (190mm × 260mm 일반 공책·노트 크기 · 총 16페이지)",
+                        "COLORBOM BOOKS · ANIMAL LAND (190mm × 260mm Standard Notebook Size · 16 Pages)"
+                      )}
+                    </span>
+                    <h2 className="font-story text-2xl sm:text-4xl font-extrabold text-cocoa-900">
+                      {t(
+                        "컬러봄북스 <애니멀랜드> 다이어리북 & 스토리북",
+                        "ColorBom Books <Animal Land> Diary Book & Storybook"
+                      )}
+                    </h2>
+                  </div>
+                  <p className="text-sm sm:text-base font-bold text-cocoa-700">
+                    {t(
+                      "준비물: 좋아하는 그림 용품만 있으면 어디서나 편안하게 색칠할 수 있어요",
+                      "Supplies: Just your favorite drawing supplies are all you need to color peacefully anywhere"
+                    )}
+                  </p>
+                </div>
+
+                {/* [상단 2대 핵심 축 선택 상자] '다이어리북' vs '스토리북' — 더 크고 굵고 직관적인 선택 상자 */}
+                <div className="space-y-2.5">
+                  <div className="text-sm sm:text-base font-extrabold text-cocoa-900">
+                    {t(
+                      "1. 원하시는 책 형태를 먼저 선택해 보세요 (두 형태 모두 동일한 감성 이야기가 수록됩니다)",
+                      "1. Select Your Book Format (Both formats feature the exact same complete story)"
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setBookViewMode("diary")}
+                      className={`text-left rounded-2xl p-5 sm:p-6 border-2 transition-all flex items-center justify-between gap-4 ${
+                        bookViewMode === "diary"
+                          ? "bg-cocoa-900 text-white border-cocoa-900 shadow-lg"
+                          : "bg-white text-cocoa-900 border-paper-300 hover:border-cocoa-700"
+                      }`}
+                    >
+                      <div className="space-y-1.5">
+                        <span
+                          className={`inline-block px-3 py-0.5 rounded-full text-xs font-extrabold ${
+                            bookViewMode === "diary"
+                              ? "bg-paper-100 text-cocoa-900"
+                              : "bg-paper-100 text-cocoa-800"
+                          }`}
+                        >
+                          {t("색칠 + 이야기 + 일기 기록", "Coloring + Story + Daily Journal")}
+                        </span>
+                        <h3 className="font-story text-xl sm:text-2xl font-extrabold">
+                          {t("다이어리북 (컬러링 다이어리 노트)", "Diary Book (Coloring Diary Note)")}
+                        </h3>
+                        <p
+                          className={`text-xs sm:text-sm font-semibold leading-relaxed ${
+                            bookViewMode === "diary" ? "text-paper-100" : "text-cocoa-700"
+                          }`}
+                        >
+                          {t(
+                            "좌측 선화 도안 + 우측 채색 참고 원화·전체 이야기·날짜·기분·줄노트 메모 칸 (190×260mm 노트 크기)",
+                            "Left line-art + Right reference art, full story, date, mood & lined diary note (190×260mm notebook size)"
+                          )}
+                        </p>
+                      </div>
+                      <span
+                        className={`px-4 py-2.5 rounded-xl text-sm font-extrabold shrink-0 ${
+                          bookViewMode === "diary"
+                            ? "bg-white text-cocoa-900"
+                            : "bg-paper-100 text-cocoa-900"
+                        }`}
+                      >
+                        {bookViewMode === "diary"
+                          ? t("선택됨 ✓", "Active ✓")
+                          : t("다이어리북 보기", "View Diary Book")}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setBookViewMode("book")}
+                      className={`text-left rounded-2xl p-5 sm:p-6 border-2 transition-all flex items-center justify-between gap-4 ${
+                        bookViewMode === "book"
+                          ? "bg-cocoa-900 text-white border-cocoa-900 shadow-lg"
+                          : "bg-white text-cocoa-900 border-paper-300 hover:border-cocoa-700"
+                      }`}
+                    >
+                      <div className="space-y-1.5">
+                        <span
+                          className={`inline-block px-3 py-0.5 rounded-full text-xs font-extrabold ${
+                            bookViewMode === "book"
+                              ? "bg-paper-100 text-cocoa-900"
+                              : "bg-paper-100 text-cocoa-800"
+                          }`}
+                        >
+                          {t("색칠 + 큰 원화 + 감성 이야기", "Coloring + Large Artwork + Full Story")}
+                        </span>
+                        <h3 className="font-story text-xl sm:text-2xl font-extrabold">
+                          {t("스토리북 (컬러링 스토리북)", "Storybook (Coloring Storybook)")}
+                        </h3>
+                        <p
+                          className={`text-xs sm:text-sm font-semibold leading-relaxed ${
+                            bookViewMode === "book" ? "text-paper-100" : "text-cocoa-700"
+                          }`}
+                        >
+                          {t(
+                            "좌측 선화 도안 + 우측 큼직한 수채화 원화 & 다이어리북과 동일한 풍성한 이야기 (190×260mm 노트 크기)",
+                            "Left line-art + Right large reference artwork & full unified story (190×260mm notebook size)"
+                          )}
+                        </p>
+                      </div>
+                      <span
+                        className={`px-4 py-2.5 rounded-xl text-sm font-extrabold shrink-0 ${
+                          bookViewMode === "book"
+                            ? "bg-white text-cocoa-900"
+                            : "bg-paper-100 text-cocoa-900"
+                        }`}
+                      >
+                        {bookViewMode === "book"
+                          ? t("선택됨 ✓", "Active ✓")
+                          : t("스토리북 보기", "View Storybook")}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* [4종 캐릭터 가로 라이브러리 상자] 보미 · 루루 · 나보 · 레오 (세로로 과하게 늘어나지 않는 깔끔한 선택 상자) */}
+                <div className="space-y-2.5">
+                  <div className="text-sm sm:text-base font-extrabold text-cocoa-900">
+                    {t(
+                      "2. 펼쳐볼 캐릭터를 선택하세요 (보미 · 루루 · 나보 · 레오 4종)",
+                      "2. Choose a Character to Open (Bomi · Lulu · Nabo · Leo)"
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+                    {SERIES_CATALOG.map((b) => {
+                      const isSelected = b.key === activeCharKey;
+                      return (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveCharKey(b.key);
+                            setSpreadIdx(0);
+                            setTurnKey((k) => k + 1);
+                          }}
+                          className={`text-left rounded-2xl p-4 border-2 transition-all flex flex-col justify-between space-y-3 ${
+                            isSelected
+                              ? "bg-white border-cocoa-900 ring-2 ring-cocoa-900 shadow-md"
+                              : "bg-white/95 border-paper-300 hover:bg-white"
+                          }`}
+                        >
+                          <div className="w-full space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-1">
+                              <span className="font-story text-base font-extrabold text-cocoa-900">
+                                {t(b.characterKo, b.characterEn)}
+                              </span>
+                              <span className="text-xs font-extrabold text-sage-700 shrink-0">
+                                {t("190×260mm 노트", "190×260mm Note")}
+                              </span>
+                            </div>
+
+                            {/* 위쪽 그림 상자 (과하게 길어지지 않는 균형 잡힌 높이) */}
+                            <div className="w-full h-44 sm:h-48 rounded-xl bg-paper-50 border border-paper-200 p-3 flex flex-col justify-between text-center">
+                              <span className="text-xs font-extrabold text-cocoa-800 truncate block">
+                                {t(b.pdfCoverTitleKo, b.pdfCoverTitleEn)}
+                              </span>
+                              <div className="my-auto py-1 flex items-center justify-center h-24 sm:h-28">
+                                <ProtectedImage
+                                  src={b.coverColorImg}
+                                  alt={t(b.titleKo, b.titleEn)}
+                                  className="w-full h-full"
+                                />
+                              </div>
+                              <span
+                                style={{ backgroundColor: b.spineColor }}
+                                className="text-xs font-extrabold text-white rounded-full py-0.5 px-3 mx-auto whitespace-nowrap"
+                              >
+                                {bookViewMode === "diary"
+                                  ? t("컬러링 다이어리북", "Coloring Diary Book")
+                                  : t("컬러링 스토리북", "Coloring Storybook")}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="w-full pt-1">
+                            <span
+                              className={`w-full py-2 rounded-xl text-xs sm:text-sm font-extrabold block text-center whitespace-nowrap ${
+                                isSelected
+                                  ? "bg-cocoa-900 text-white"
+                                  : "bg-paper-100 text-cocoa-900"
+                              }`}
+                            >
+                              {isSelected
+                                ? t("현재 펼쳐보는 중 ✓", "Currently Open ✓")
+                                : t("목차부터 책 펼쳐보기", "Open from Contents")}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* [아래쪽] 책처럼 펼쳐지는 양면 뷰 */}
+                <div className="space-y-4">
+                  {/* 페이지 바로가기 바 */}
+                  <div className="bg-white rounded-2xl px-4 py-3.5 border-2 border-paper-200 flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => flipToSpread(0)}
+                        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all ${
+                          spreadIdx === 0
+                            ? "bg-cocoa-900 text-white border-cocoa-900"
+                            : "bg-paper-50 text-cocoa-900 border-paper-300 hover:bg-paper-100"
+                        }`}
+                      >
+                        {t("표지 · 목차 (1p~3p)", "Cover · Contents (1p–3p)")}
+                      </button>
+
+                      {activeCharObj.scenes.map((sc, idx) => {
+                        const targetSpread = idx + 1;
+                        return (
+                          <button
+                            key={sc.sceneNumber}
+                            type="button"
+                            onClick={() => flipToSpread(targetSpread)}
+                            className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
+                              spreadIdx === targetSpread
+                                ? "bg-cocoa-800 text-white border-cocoa-900"
+                                : "bg-white text-cocoa-800 border-paper-200 hover:bg-paper-50"
+                            }`}
+                          >
+                            {t(
+                              `${sc.evenPage}p–${sc.oddPage}p (${sc.sceneNumber}장)`,
+                              `${sc.evenPage}p–${sc.oddPage}p (Ch.${sc.sceneNumber})`
+                            )}
+                          </button>
+                        );
+                      })}
+
+                      <button
+                        type="button"
+                        onClick={() => flipToSpread(7)}
+                        className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition-all ${
+                          spreadIdx === 7
+                            ? "bg-cocoa-900 text-white border-cocoa-900"
+                            : "bg-paper-50 text-cocoa-900 border-paper-300 hover:bg-paper-100"
+                        }`}
+                      >
+                        {t("마지막 페이지 · 전체 구성 (16p)", "Last Page · Book Guide (16p)")}
+                      </button>
+                    </div>
+
+                    <span className="text-xs sm:text-sm font-extrabold text-cocoa-800">
+                      {t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)} ·{" "}
+                      {t("190mm × 260mm (일반 공책·노트 크기) · 총 16페이지", "190mm × 260mm (Notebook Size) · 16 Pages")}
+                    </span>
+                  </div>
+
+                  {/* 양면 펼침 책 컨테이너 */}
+                  <div
+                    key={`${bookViewMode}-${activeCharObj.key}-${spreadIdx}-${turnKey}`}
+                    className="open-book-shell open-book-gutter animate-page-turn rounded-[1.8rem] p-5 sm:p-8 lg:p-10 space-y-6"
+                  >
+                    {/* SPREAD 0: 좌측 표지/속지 (1p~2p) + 우측 목차 (3p) */}
+                    {spreadIdx === 0 && (
+                      <div className="space-y-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                          {/* 왼쪽 페이지: 앞표지 & 속지 (1p~2p) */}
+                          <div className="lg:col-span-6 flex justify-center">
+                            <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between text-center relative bg-[#FDF6EC]">
+                              <div
+                                className="absolute left-0 top-0 bottom-0 w-3 rounded-l-2xl"
+                                style={{ backgroundColor: activeCharObj.spineColor }}
+                              />
+                              <div className="space-y-1.5 pt-1">
+                                <span className="text-xs tracking-wider text-cocoa-700 font-extrabold block">
+                                  {t("컬러봄북스 · 애니멀랜드 시리즈", "COLORBOM BOOKS · ANIMAL LAND SERIES")}
+                                </span>
+                                <h3 className="font-story text-xl sm:text-2xl font-extrabold text-cocoa-900">
+                                  {t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)}
+                                </h3>
+                                <p className="font-story text-sm sm:text-base font-bold text-cocoa-700 leading-snug">
+                                  {t(activeCharObj.subtitleKo, activeCharObj.subtitleEn)}
+                                </p>
+                              </div>
+
+                              <div className="my-4 flex-1 flex items-center justify-center bg-white rounded-xl border border-paper-200 p-4 shadow-inner">
+                                <ProtectedImage
+                                  src={activeCharObj.coverColorImg}
+                                  alt={t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)}
+                                  className="w-full h-full max-h-[250px]"
+                                />
+                              </div>
+
+                              <div className="space-y-2">
+                                <div
+                                  style={{ backgroundColor: activeCharObj.spineColor }}
+                                  className="inline-block px-6 py-1.5 rounded-full text-white text-sm font-extrabold"
+                                >
+                                  {bookViewMode === "diary"
+                                    ? t("컬러링 다이어리북", "COLORING DIARY BOOK")
+                                    : t("컬러링 스토리북", "COLORING STORYBOOK")}
+                                </div>
+                                <p className="text-xs sm:text-sm text-cocoa-700 font-bold block">
+                                  {t(
+                                    "1p (앞표지) · 2p (크림색 여백 속지) · 190mm × 260mm (일반 노트 크기)",
+                                    "1p (Front Cover) · 2p (Cream Flyleaf) · 190mm × 260mm (Notebook Size)"
+                                  )}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 오른쪽 페이지: 3p 목차 */}
+                          <div className="lg:col-span-6 flex justify-center">
+                            <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white">
+                              <div className="space-y-3.5">
+                                <div className="flex items-center justify-between text-xs sm:text-sm text-cocoa-700 font-bold">
+                                  <span>{t("3p · 오른쪽 목차 페이지", "3p · Right Page Contents")}</span>
+                                  <span>{t("190×260mm (노트 크기) · 16P", "190×260mm (Notebook Size) · 16P")}</span>
+                                </div>
+                                <div className="text-center border-b-2 border-paper-200 pb-3">
+                                  <h4 className="font-story text-2xl sm:text-3xl font-extrabold text-cocoa-900">
+                                    {t("목차", "CONTENTS")}
+                                  </h4>
+                                  <p className="text-sm font-bold text-cocoa-700 mt-1">
+                                    {t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)}
+                                  </p>
+                                </div>
+
+                                <div className="space-y-2.5 pt-1">
+                                  {activeCharObj.scenes.map((sc, idx) => (
+                                    <button
+                                      key={sc.sceneNumber}
+                                      type="button"
+                                      onClick={() => flipToSpread(idx + 1)}
+                                      className="w-full text-left px-3.5 py-2.5 rounded-xl bg-paper-50 hover:bg-paper-100 border border-paper-200 transition-all flex items-center justify-between gap-2.5"
+                                    >
+                                      <div className="flex items-center gap-3 min-w-0">
+                                        <img
+                                          src={sc.colorImg}
+                                          alt={t(sc.tocTitleKo, sc.tocTitleEn)}
+                                          className="w-10 h-10 rounded-lg object-contain bg-white border border-paper-200 p-0.5 shrink-0"
+                                        />
+                                        <div className="min-w-0">
+                                          <span className="font-story font-extrabold text-sm sm:text-base text-cocoa-900 block">
+                                            {t(sc.tocTitleKo, sc.tocTitleEn)}
+                                          </span>
+                                          <span className="text-xs font-semibold text-cocoa-700 block">
+                                            {bookViewMode === "diary"
+                                              ? t(
+                                                  `좌 ${sc.evenPage}p 선화 도안 · 우 ${sc.oddPage}p 원화·이야기·다이어리`,
+                                                  `L ${sc.evenPage}p Line-Art · R ${sc.oddPage}p Art, Story & Diary`
+                                                )
+                                              : t(
+                                                  `좌 ${sc.evenPage}p 선화 도안 · 우 ${sc.oddPage}p 원화·전체 이야기`,
+                                                  `L ${sc.evenPage}p Line-Art · R ${sc.oddPage}p Art & Full Story`
+                                                )}
+                                          </span>
+                                        </div>
+                                      </div>
+                                      <span className="text-xs sm:text-sm font-extrabold text-cocoa-800 shrink-0">
+                                        {sc.evenPage}p–{sc.oddPage}p
+                                      </span>
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="pt-4 border-t border-paper-200 flex items-center justify-between text-xs sm:text-sm font-bold text-cocoa-700">
+                                <span>— 03 —</span>
+                                <button
+                                  type="button"
+                                  onClick={() => flipToSpread(1)}
+                                  className="px-4 py-2 rounded-xl bg-cocoa-900 text-white font-extrabold hover:bg-cocoa-800"
+                                >
+                                  {t("1장 (04p–05p) 펼치기 →", "Open Ch.1 (04p–05p) →")}
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* 이전 장 / 다음 장 네비게이션 */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-paper-200">
+                          <span className="text-sm font-bold text-cocoa-700">
+                            {t("표지 · 목차 (1p~3p)", "Cover · Contents (1p–3p)")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => flipToSpread(1)}
+                            className="px-6 py-2.5 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-sm font-extrabold"
+                          >
+                            {t("다음 장 (04p–05p) →", "Next Chapter (04p–05p) →")}
+                          </button>
+                        </div>
+
+                        {/* 이전 장 / 다음 장 아래 2개 선택 상자 (PDF / 실물) */}
+                        {renderViewerBottomQuickCheckoutBoxes()}
+                      </div>
+                    )}
+
+                    {/* SPREADS 1..6: 4p~15p (1~6장: 다이어리북과 스토리북 모두 동일한 보강 줄거리 수록!) */}
+                    {spreadIdx >= 1 && spreadIdx <= 6 && (() => {
+                      const chIdx = spreadIdx - 1;
+                      const ch = activeCharObj.scenes[chIdx] || activeCharObj.scenes[0];
+
+                      return (
+                        <div className="space-y-6">
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                            {/* 왼쪽 짝수 페이지 (04p, 06p, 08p, 10p, 12p, 14p): 색연필 채색용 큼직한 흑백 선화 도안 */}
+                            <div className="lg:col-span-6 flex justify-center">
+                              <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white">
+                                <div className="flex items-center justify-between border-b-2 border-paper-200 pb-2.5 gap-2">
+                                  <span className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                                    {t(ch.tocTitleKo, ch.tocTitleEn)}
+                                  </span>
+                                  <span className="text-xs sm:text-sm font-bold text-cocoa-700 shrink-0">
+                                    {t(
+                                      `짝수 왼쪽 · ${ch.evenPage}p (흑백 선화)`,
+                                      `Even Left · ${ch.evenPage}p (Line-Art)`
+                                    )}
+                                  </span>
+                                </div>
+
+                                <div className="my-4 flex-1 flex items-center justify-center rounded-xl border-2 border-paper-200 bg-white p-3 min-h-[340px]">
+                                  <ProtectedImage
+                                    src={ch.lineImg}
+                                    alt={t(ch.tocTitleKo, ch.tocTitleEn)}
+                                    className="w-full h-full max-h-[370px]"
+                                  />
+                                </div>
+
+                                <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-cocoa-700 pt-1">
+                                  <span>
+                                    {t(
+                                      "190mm × 260mm (일반 노트 크기) · 색연필 채색 도안",
+                                      "190mm × 260mm (Notebook Size) · Colored Pencil Line-Art"
+                                    )}
+                                  </span>
+                                  <span>— {ch.evenPage} —</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* 오른쪽 홀수 페이지 (05p, 07p, 09p, 11p, 13p, 15p) */}
+                            <div className="lg:col-span-6 flex justify-center">
+                              {bookViewMode === "diary" ? (
+                                /* 다이어리북: 상단 채색 참고 원화 + 스토리북과 100% 동일한 전체 줄거리(잘림 없음!) + 하단 날짜·기분·줄노트 */
+                                <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#FDF6EC]">
+                                  <div className="flex items-center justify-between border-b-2 border-paper-200 pb-2.5 gap-2">
+                                    <span className="font-story font-extrabold text-sm sm:text-base text-cocoa-900">
+                                      {t(
+                                        "채색 참고 원화 · 이야기 · 다이어리 기록",
+                                        "Reference Art · Full Story · Diary Note"
+                                      )}
+                                    </span>
+                                    <span className="text-xs sm:text-sm font-bold text-cocoa-700 shrink-0">
+                                      {t(`홀수 오른쪽 · ${ch.oddPage}p`, `Odd Right · ${ch.oddPage}p`)}
+                                    </span>
+                                  </div>
+
+                                  {/* 상단 채색 참고 원화 */}
+                                  <div className="mt-3 bg-white rounded-xl border border-paper-200 p-3 flex items-center justify-center">
+                                    <div className="w-full h-44 sm:h-48 flex items-center justify-center">
+                                      <ProtectedImage
+                                        src={ch.colorImg}
+                                        alt={t(ch.tocTitleKo, ch.tocTitleEn)}
+                                        className="w-full h-full"
+                                      />
+                                    </div>
+                                  </div>
+
+                                  {/* 스토리북과 100% 동일한 풍성한 이야기 (절대 잘리지 않도록 전체 문장 표시) */}
+                                  <div className="mt-3 bg-white rounded-xl border border-paper-200 p-3.5 space-y-1.5">
+                                    {(lang === "ko" ? ch.storyKo : ch.storyEn).map((line, i) => (
+                                      <p
+                                        key={i}
+                                        className="font-story text-sm sm:text-base font-bold text-cocoa-900 leading-relaxed"
+                                      >
+                                        {line}
+                                      </p>
+                                    ))}
+                                  </div>
+
+                                  {/* 하단 다이어리 기록 칸 (괄호 짝 완벽 일치 & 더 크고 선명한 글씨) */}
+                                  <div className="mt-3 flex-1 bg-white rounded-xl border-2 border-paper-200 p-3.5 flex flex-col justify-between">
+                                    <div className="space-y-2 border-b border-paper-200 pb-2.5 text-xs sm:text-sm">
+                                      <div className="flex items-center justify-between text-cocoa-900 font-extrabold">
+                                        <span>
+                                          {t(
+                                            "날짜 : 202__년 ___월 ___일",
+                                            "DATE : ____ / __ / __"
+                                          )}
+                                        </span>
+                                        <span className="text-sage-700 font-bold">
+                                          {t("190×260mm 노트 크기", "190×260mm Note")}
+                                        </span>
+                                      </div>
+                                      <div className="flex flex-wrap items-center justify-between text-cocoa-800 font-bold gap-1">
+                                        <span>{t("오늘의 기분 :", "MOOD :")}</span>
+                                        <span>
+                                          {t(
+                                            "○ 평온 · ○ 기쁨 · ○ 설렘 · ○ 휴식 · ○ 행복",
+                                            "○ Calm · ○ Joy · ○ Excited · ○ Rest · ○ Happy"
+                                          )}
+                                        </span>
+                                      </div>
+                                    </div>
+                                    <div className="w-full flex-1 mt-1.5 diary-lined text-xs sm:text-sm font-story font-bold text-cocoa-700 pt-1 min-h-[108px]">
+                                      {t(
+                                        "(출력 후 색연필로 색칠하고 오늘 하루의 마음과 이야기를 자유롭게 기록해보세요!)",
+                                        "(Color with colored pencils after printing and freely record your daily thoughts here!)"
+                                      )}
+                                    </div>
+                                  </div>
+
+                                  <div className="text-center text-xs sm:text-sm font-bold text-cocoa-700 pt-2">
+                                    — {ch.oddPage} —
+                                  </div>
+                                </div>
+                              ) : (
+                                /* 스토리북: 큼직한 채색 참고 원화 + 다이어리북과 100% 동일한 전체 줄거리 */
+                                <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-[#FDF6EC]">
+                                  <div className="flex items-center justify-between border-b-2 border-paper-200 pb-2.5 gap-2">
+                                    <span className="font-story font-extrabold text-sm sm:text-base text-cocoa-900">
+                                      {t(
+                                        "채색 참고 원화 & 감성 스토리",
+                                        "Reference Artwork & Full Story"
+                                      )}
+                                    </span>
+                                    <span className="text-xs sm:text-sm font-bold text-cocoa-700 shrink-0">
+                                      {t(`홀수 오른쪽 · ${ch.oddPage}p`, `Odd Right · ${ch.oddPage}p`)}
+                                    </span>
+                                  </div>
+
+                                  <div className="my-4 flex-1 bg-white rounded-xl border border-paper-200 p-3.5 flex items-center justify-center min-h-[260px]">
+                                    <ProtectedImage
+                                      src={ch.colorImg}
+                                      alt={t(ch.tocTitleKo, ch.tocTitleEn)}
+                                      className="w-full h-full max-h-[290px]"
+                                    />
+                                  </div>
+
+                                  <div className="bg-white rounded-xl border-2 border-paper-200 p-4 sm:p-5 space-y-2">
+                                    {(lang === "ko" ? ch.storyKo : ch.storyEn).map((line, i) => (
+                                      <p
+                                        key={i}
+                                        className="font-story text-sm sm:text-base font-bold text-cocoa-900 leading-relaxed"
+                                      >
+                                        {line}
+                                      </p>
+                                    ))}
+                                  </div>
+
+                                  <div className="text-center text-xs sm:text-sm font-bold text-cocoa-700 pt-2">
+                                    — {ch.oddPage} —
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* 이전 장 / 다음 장 버튼 바 */}
+                          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-paper-200">
+                            <button
+                              type="button"
+                              onClick={() => flipToSpread(spreadIdx - 1)}
+                              className="px-5 py-2.5 rounded-xl bg-paper-100 hover:bg-paper-200 text-cocoa-900 text-sm font-extrabold"
+                            >
+                              {spreadIdx === 1
+                                ? t("← 표지 · 목차 (1p~3p)", "← Cover · Contents (1p–3p)")
+                                : t(
+                                    `← 이전 장 (${activeCharObj.scenes[chIdx - 1].evenPage}p–${activeCharObj.scenes[chIdx - 1].oddPage}p)`,
+                                    `← Prev Chapter (${activeCharObj.scenes[chIdx - 1].evenPage}p–${activeCharObj.scenes[chIdx - 1].oddPage}p)`
+                                  )}
+                            </button>
+
+                            <span className="text-sm font-story font-extrabold text-cocoa-800">
+                              {t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)} ·{" "}
+                              {ch.evenPage}p – {ch.oddPage}p / {t("총 16페이지", "16 Pages")}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => flipToSpread(spreadIdx + 1)}
+                              className="px-5 py-2.5 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-sm font-extrabold"
+                            >
+                              {spreadIdx === 6
+                                ? t(
+                                    "마지막 페이지 · 전체 구성 (16p) →",
+                                    "Last Page · Book Guide (16p) →"
+                                  )
+                                : t(
+                                    `다음 장 (${activeCharObj.scenes[chIdx + 1].evenPage}p–${activeCharObj.scenes[chIdx + 1].oddPage}p) →`,
+                                    `Next Chapter (${activeCharObj.scenes[chIdx + 1].evenPage}p–${activeCharObj.scenes[chIdx + 1].oddPage}p) →`
+                                  )}
+                            </button>
+                          </div>
+
+                          {/* [요구사항 4] '이전 장' / '다음 장' 바로 아래 2개 선택 상자 (PDF / 실물) -> 누르면 해당 결제창 바로 연결 */}
+                          {renderViewerBottomQuickCheckoutBoxes()}
+                        </div>
+                      );
+                    })()}
+
+                    {/* SPREAD 7: 마지막 페이지 (16p — 전체 구성 안내, 사방 안전 여백, 색연필 준비물 안내, 오타 수정 완료) */}
+                    {spreadIdx === 7 && (
+                      <div className="space-y-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+                          {/* 왼쪽: 책의 전체 구성 및 색연필 준비물 안내 페이지 */}
+                          <div className="lg:col-span-6 flex justify-center">
+                            <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white">
+                              <div className="space-y-3.5">
+                                <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-cocoa-700 border-b-2 border-paper-200 pb-2">
+                                  <span>{t("책 전체 구성 및 색칠 준비물 안내", "BOOK SPECIFICATIONS & TOOLS")}</span>
+                                  <span>{t("190×260mm (노트 크기) · 16P", "190×260mm (Notebook Size) · 16P")}</span>
+                                </div>
+
+                                <h4 className="font-story text-xl sm:text-2xl font-extrabold text-cocoa-900">
+                                  {t(
+                                    `${activeCharObj.pdfCoverTitleKo} — 전체 구성`,
+                                    `${activeCharObj.pdfCoverTitleEn} — Full Structure`
+                                  )}
+                                </h4>
+
+                                <div className="space-y-3 text-xs sm:text-sm font-semibold text-cocoa-800 leading-relaxed">
+                                  <div className="bg-paper-50 rounded-xl p-3.5 border border-paper-200 space-y-1">
+                                    <div className="font-extrabold text-sm sm:text-base text-cocoa-900">
+                                      {t("1. 판형 사이즈 및 인쇄 규격", "1. Trim Size & Print Specs")}
+                                    </div>
+                                    <p>
+                                      {t(
+                                        "• 사이즈: 190mm × 260mm (일반 공책·노트 크기로 색칠 공간이 넉넉한 세로형 규격)",
+                                        "• Size: 190mm × 260mm (Standard vertical notebook size with generous coloring space)"
+                                      )}
+                                    </p>
+                                    <p>
+                                      {t(
+                                        "• 해상도 및 여백: 300DPI 고해상도 · 사방 안전 여백 15mm 이상 확보",
+                                        "• Resolution & Margins: 300DPI high resolution · 15mm+ safe margins on all four sides"
+                                      )}
+                                    </p>
+                                  </div>
+
+                                  <div className="bg-paper-50 rounded-xl p-3.5 border border-paper-200 space-y-1">
+                                    <div className="font-extrabold text-sm sm:text-base text-cocoa-900">
+                                      {t(
+                                        "2. 총 16페이지 상세 구성 (1p ~ 16p)",
+                                        "2. Complete 16-Page Layout (1p – 16p)"
+                                      )}
+                                    </div>
+                                    <p>
+                                      {t(
+                                        "• 1p (앞표지) · 2p (크림색 여백 속지) · 3p (오른쪽 목차 1~6장)",
+                                        "• 1p (Front Cover) · 2p (Cream Flyleaf) · 3p (Chapters 1–6 Contents)"
+                                      )}
+                                    </p>
+                                    <p>
+                                      {t(
+                                        "• 4p ~ 15p (1~6장 본문): 왼쪽 짝수 페이지(흑백 선화 도안 6장) / 오른쪽 홀수 페이지(채색 참고 원화 6장 + 통일된 감성 이야기 & 날짜·기분·줄노트 다이어리 기록 칸)",
+                                        "• 4p – 15p (Chapters 1–6): Even left pages (6 B&W line-art drawings) / Odd right pages (6 reference artworks + unified story & date/mood/lined diary note)"
+                                      )}
+                                    </p>
+                                    <p>
+                                      {t(
+                                        "• 16p (마지막 페이지): 전체 구성 안내 및 하단 중앙 컬러봄북스 로고",
+                                        "• 16p (Final Page): Full book specification guide & bottom center logo"
+                                      )}
+                                    </p>
+                                  </div>
+
+                                  <div className="bg-sage-50 rounded-xl p-3.5 border border-sage-600/30 space-y-1">
+                                    <div className="font-extrabold text-sm sm:text-base text-sage-700">
+                                      {t("3. 추천 그림 용품 안내", "3. Recommended Drawing Supplies")}
+                                    </div>
+                                    <p>
+                                      {t(
+                                        "• 색연필, 수채화 브러시펜·고체 물감, 도톰한 드로잉 출력 용지(180g 이상) 등 좋아하는 그림 용품으로 편안하고 깔끔하게 색칠할 수 있도록 도안 칸을 큼직하게 구성했습니다.",
+                                        "• Designed with clear, spacious line-art so you can color comfortably with your favorite drawing supplies—such as colored pencils, watercolor brush pens, and thick 180g+ drawing paper."
+                                      )}
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="pt-2 border-t border-paper-200 flex items-center justify-between text-xs font-bold text-cocoa-600">
+                                <span>{t("컬러봄북스 · 애니멀랜드", "COLORBOM BOOKS · ANIMAL LAND")}</span>
+                                <span>190mm × 260mm · 300DPI</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* 오른쪽: 16p 맨 끝장 (오타 수정 완료: '오늘 당신의 색깔과 기록이 다정한 쉼표가 되길 바랍니다.') */}
+                          <div className="lg:col-span-6 flex justify-center">
+                            <div className="note-190x260-page w-full max-w-[440px] rounded-2xl p-8 flex flex-col justify-between text-center bg-[#FDF6EC]">
+                              <div className="text-xs sm:text-sm font-bold text-cocoa-700 text-left flex items-center justify-between">
+                                <span>{t("16p · 마지막 페이지", "16p · Final Page")}</span>
+                                <span>{t("190mm × 260mm (일반 노트 크기)", "190mm × 260mm (Notebook Size)")}</span>
+                              </div>
+
+                              <div className="my-auto py-8 px-5 space-y-3.5 border-2 border-dashed border-paper-300 rounded-2xl bg-white/80">
+                                <p className="font-story text-lg sm:text-xl text-cocoa-900 font-extrabold">
+                                  {t(
+                                    `《${activeCharObj.pdfCoverTitleKo}》`,
+                                    `《${activeCharObj.pdfCoverTitleEn}》`
+                                  )}
+                                </p>
+                                <p className="font-story text-base sm:text-lg font-bold text-cocoa-800 leading-relaxed">
+                                  {t(
+                                    "오늘 당신의 색깔과 기록이 다정한 쉼표가 되길 바랍니다.",
+                                    "May your colors and daily notes become a gentle pause today."
+                                  )}
+                                </p>
+                                <div className="pt-2 text-xs sm:text-sm font-bold text-cocoa-700 space-y-1">
+                                  <div>
+                                    {t(
+                                      "판형: 190mm × 260mm (일반 공책·노트 크기 · 300DPI · 총 16페이지)",
+                                      "Size: 190mm × 260mm (Standard Notebook Size · 300DPI · 16 Pages)"
+                                    )}
+                                  </div>
+                                  <div>
+                                    {t(
+                                      "구성: 표지·목차(1~3p) + 선화·원화·이야기·다이어리(4~15p) + 끝장(16p)",
+                                      "Layout: Cover/TOC (1–3p) + Line-Art/Artwork/Story/Diary (4–15p) + Guide (16p)"
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-1.5 pt-4">
+                                <BrandLogo size="xs" className="mx-auto opacity-95" />
+                                <p className="text-xs sm:text-sm font-story font-bold text-cocoa-700">
+                                  {t(activeCharObj.pdfCoverTitleKo, activeCharObj.pdfCoverTitleEn)}
+                                </p>
+                                <div className="text-xs sm:text-sm font-bold text-cocoa-600">— 16 —</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-paper-200">
+                          <button
+                            type="button"
+                            onClick={() => flipToSpread(6)}
+                            className="px-5 py-2.5 rounded-xl bg-paper-100 hover:bg-paper-200 text-cocoa-900 text-sm font-extrabold"
+                          >
+                            {t("← 6장 (14p–15p)으로 돌아가기", "← Back to Ch.6 (14p–15p)")}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => flipToSpread(0)}
+                            className="px-5 py-2.5 rounded-xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-sm font-extrabold"
+                          >
+                            {t("표지 · 목차 (1p~3p)로 돌아가기", "Return to Cover · Contents (1p–3p)")}
+                          </button>
+                        </div>
+
+                        {/* 마지막 페이지에서도 '이전 장 / 다음 장' 아래 2개 선택 상자 (PDF / 실물) 제공 */}
+                        {renderViewerBottomQuickCheckoutBoxes()}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* ==================================================================
+                [간결한 결제창: 1. 캐릭터/4종 세트 선택 → 2. 구성 선택 → 3. 확인·결제 및 다운로드/접수]
+               ================================================================== */}
+            <section id="section-checkout" className="scroll-mt-20">
+              <div className="bg-paper-100/85 rounded-3xl p-5 sm:p-7 border-2 border-paper-200 space-y-5">
+                {/* 결제창 헤더 (간결한 한 줄 정렬) */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-200 pb-3">
+                  <h2 className="font-story text-xl sm:text-2xl font-extrabold text-cocoa-900">
+                    {t("컬러봄북스 <애니멀랜드> 결제창", "ColorBom Books <Animal Land> Checkout")}
+                  </h2>
+                  <span className="text-xs font-bold text-cocoa-700">
+                    {t("규격: 190mm × 260mm (일반 노트 크기 · 16P)", "190mm × 260mm (Notebook Size · 16P)")}
+                  </span>
+                </div>
+
+                {/* [1단계] 캐릭터 선택 (보미·루루·나보·레오 4종 + 큼직한 '4종 전체 세트') */}
+                <div className="space-y-2.5">
+                  <div className="text-xs sm:text-sm font-extrabold text-cocoa-900">
+                    {t("1. 캐릭터 또는 4종 전체 세트 선택", "1. Select Character or All-4 Set")}
+                  </div>
+
+                  <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5">
+                    {SERIES_CATALOG.map((bk) => {
+                      const active = checkoutCharScope === bk.key;
+                      return (
+                        <button
+                          key={bk.key}
+                          type="button"
+                          onClick={() => setCheckoutCharScope(bk.key)}
+                          className={`text-left rounded-xl p-3 border-2 transition-all flex items-center justify-between gap-2.5 ${
+                            active
+                              ? "bg-white border-cocoa-900 ring-2 ring-cocoa-900 shadow-xs"
+                              : "bg-white/90 border-paper-300 hover:bg-white"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-11 h-11 rounded-lg bg-paper-50 border border-paper-200 p-1 shrink-0 flex items-center justify-center">
+                              <ProtectedImage
+                                src={bk.coverColorImg}
+                                alt={t(bk.charShortKo, bk.charShortEn)}
+                                className="w-full h-full"
+                              />
+                            </div>
+                            <div className="min-w-0">
+                              <span className="font-story text-sm sm:text-base font-extrabold text-cocoa-900 block truncate">
+                                {t(bk.characterKo, bk.characterEn)}
+                              </span>
+                              <span className="text-[11px] font-bold text-cocoa-600 block">
+                                {t("단권 16P", "Single 16P")}
+                              </span>
+                            </div>
+                          </div>
+                          <span
+                            className={`px-2.5 py-1 rounded-lg text-xs font-extrabold shrink-0 ${
+                              active ? "bg-cocoa-900 text-white" : "bg-paper-100 text-cocoa-900"
+                            }`}
+                          >
+                            {active ? t("선택됨", "✓") : t("선택", "Select")}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* 4종 전체 세트 버튼 (글자 크기는 큼직하게 유지하고 여백은 깔끔하게 정돈) */}
+                  <button
+                    type="button"
+                    onClick={() => setCheckoutCharScope("all")}
+                    className={`w-full rounded-xl px-4 py-3.5 border-2 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-left ${
+                      checkoutCharScope === "all"
+                        ? "bg-cocoa-900 text-white border-cocoa-900 ring-2 ring-cocoa-900 shadow-xs"
+                        : "bg-white hover:bg-paper-50 text-cocoa-900 border-cocoa-900/35"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-story text-base sm:text-xl font-extrabold">
+                        {t(
+                          "📦 4종 전체 세트 (보미 · 루루 · 나보 · 레오 4권 모두)",
+                          "📦 All-4 Complete Set (Bomi · Lulu · Nabo · Leo)"
+                        )}
+                      </span>
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+                          checkoutCharScope === "all"
+                            ? "bg-blush-500 text-white"
+                            : "bg-blush-100 text-blush-600"
+                        }`}
+                      >
+                        {t("세트 할인가 · 총 64P", "Bundle Discount · 64P")}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`px-4 py-1.5 rounded-lg text-xs sm:text-sm font-extrabold shrink-0 ${
+                        checkoutCharScope === "all"
+                          ? "bg-white text-cocoa-900"
+                          : "bg-cocoa-900 text-white"
+                      }`}
+                    >
+                      {checkoutCharScope === "all"
+                        ? t("✓ 전체 세트 선택됨", "✓ All-4 Selected")
+                        : t("전체 세트 선택", "Select All-4")}
+                    </span>
+                  </button>
+                </div>
+
+                {/* [2단계] 디지털 PDF 2가지 상품 선택 */}
+                <div className="space-y-2.5">
+                  <div className="text-xs sm:text-sm font-extrabold text-cocoa-900">
+                    {t("2. 디지털 PDF 종류 선택 (결제 완료 후 즉시 다운로드)", "2. Select Digital PDF Edition (Instant Download)")}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {CHECKOUT_LIBRARY_ITEMS.map((item) => {
+                      const isSelected = item.id === checkoutItemId;
+                      const itemPriceKrw =
+                        checkoutCharScope === "all"
+                          ? item.all4PriceKrw
+                          : item.singlePriceKrw;
+                      const itemPriceUsd =
+                        checkoutCharScope === "all"
+                          ? item.all4PriceUsd
+                          : item.singlePriceUsd;
+
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setCheckoutItemId(item.id)}
+                          className={`text-left rounded-xl p-3.5 border-2 transition-all flex flex-col justify-between gap-2 ${
+                            isSelected
+                              ? "bg-cocoa-900 text-white border-cocoa-900 shadow-xs"
+                              : "bg-white text-cocoa-900 border-paper-300 hover:border-cocoa-700"
+                          }`}
+                        >
+                          <div className="space-y-1">
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                                isSelected
+                                  ? "bg-white text-cocoa-900"
+                                  : "bg-sage-100 text-sage-700"
+                              }`}
+                            >
+                              {t("📄 디지털 PDF", "📄 Digital PDF")}
+                            </span>
+                            <h3 className="font-story font-extrabold text-sm sm:text-base leading-snug">
+                              {t(item.titleKo, item.titleEn)}
+                            </h3>
+                          </div>
+
+                          <div className="pt-2 border-t border-current/15 flex items-center justify-between">
+                            <span className="font-story font-extrabold text-lg sm:text-xl">
+                              {formatPrice(itemPriceKrw, itemPriceUsd)}
+                            </span>
+                            <span
+                              className={`px-2.5 py-0.5 rounded-md text-xs font-extrabold ${
+                                isSelected
+                                  ? "bg-white text-cocoa-900"
+                                  : "bg-paper-100 text-cocoa-900"
+                              }`}
+                            >
+                              {isSelected ? t("선택됨 ✓", "Open ✓") : t("선택", "Select")}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* [3단계] 선택된 항목 단 1개만 열리는 간결한 확인 · 결제 · 다운로드/접수 박스 */}
+                <div className="w-full bg-white rounded-2xl p-4 sm:p-6 border-2 border-cocoa-900 shadow-sm space-y-4">
+                  <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5 flex-1 min-w-0">
+                      <DeliverableRealisticPreview
+                        item={selectedCheckoutItem}
+                        charObj={previewCharForCheckout}
+                        isAll4={checkoutCharScope === "all"}
+                        lang={lang}
+                        compact={true}
+                      />
+
+                      <div className="space-y-1 min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                              selectedCheckoutItem.isPhysical
+                                ? "bg-blush-600 text-white"
+                                : "bg-sage-700 text-white"
+                            }`}
+                          >
+                            {t(selectedCheckoutItem.badgeKo, selectedCheckoutItem.badgeEn)}
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-paper-100 text-cocoa-900 text-[11px] font-extrabold">
+                            {checkoutCharScope === "all"
+                              ? t("4종 전체 세트 (총 64P)", "All-4 Complete Set (64P)")
+                              : t(`${previewCharForCheckout.characterKo} (16P)`, `${previewCharForCheckout.characterEn} (16P)`)}
+                          </span>
+                        </div>
+
+                        <h4 className="font-story font-extrabold text-lg sm:text-xl text-cocoa-900">
+                          {t(selectedCheckoutItem.titleKo, selectedCheckoutItem.titleEn)}
+                        </h4>
+
+                        <p className="text-xs font-bold text-cocoa-700 leading-relaxed">
+                          {t(
+                            "결제 즉시 한국어판(_KO.pdf) · 영문판(_EN.pdf) 및 홍보영상(MP4) 다운로드 열림",
+                            "Instant Korean (_KO.pdf) & English (_EN.pdf) PDF + Promo Video download after payment"
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* 결제 금액 & 결제 버튼 */}
+                    <div className="flex items-center justify-between lg:justify-end gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 border-paper-200 shrink-0">
+                      <div className="text-left lg:text-right">
+                        <span className="text-[11px] font-extrabold text-cocoa-600 block">
+                          {t("결제 금액", "Total")}
+                        </span>
+                        <span className="font-story font-extrabold text-2xl sm:text-3xl text-cocoa-900">
+                          {formatPrice(currentPriceKrw, currentPriceUsd)}
+                        </span>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={handlePayNow}
+                        className="px-6 sm:px-8 py-3.5 rounded-xl text-white font-story font-extrabold text-base sm:text-lg shadow-xs transition-all active:scale-98 whitespace-nowrap bg-cocoa-900 hover:bg-cocoa-800"
+                      >
+                        {isCurrentCheckoutPaid
+                          ? t("결제 완료 ✓", "Paid ✓")
+                          : t("PDF 결제하기", "Pay for PDF")}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 결제 완료 후 열리는 영역: KO·EN PDF 다운로드창 */}
+                  {isCurrentCheckoutPaid && (
+                    <div className="pt-3.5 border-t border-paper-200">
+                        <div className="rounded-xl bg-sage-50 p-4 border border-sage-600/40 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs sm:text-sm font-extrabold text-cocoa-900">
+                              {t(
+                                `⬇ 한국어판(KO) · 영문판(EN) 다운로드 (주문번호: ${currentPaidReceipt.orderId})`,
+                                `⬇ Korean (KO) & English (EN) Downloads (Order: ${currentPaidReceipt.orderId})`
+                              )}
+                            </span>
+                            <span className="text-[11px] font-bold text-sage-700">
+                              {t("원하는 언어(_KO / _EN)를 선택해 바로 저장하세요", "Click _KO or _EN to save directly")}
+                            </span>
+                          </div>
+
+                          {checkoutCharScope === "all" && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  downloadSelectedCategoryAll4Zip(selectedCheckoutItem.category, "ko")
+                                }
+                                className="py-2.5 px-3 rounded-lg bg-sage-700 hover:bg-sage-600 text-white text-xs sm:text-sm font-extrabold text-center"
+                              >
+                                {selectedCheckoutItem.category === "diary"
+                                  ? t("📦 4종 다이어리북 전체 받기 (한국어 _KO.zip)", "📦 All-4 Diary PDFs (Korean _KO.zip)")
+                                  : t("📦 4종 스토리북 전체 받기 (한국어 _KO.zip)", "📦 All-4 Storybook PDFs (Korean _KO.zip)")}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  downloadSelectedCategoryAll4Zip(selectedCheckoutItem.category, "en")
+                                }
+                                className="py-2.5 px-3 rounded-lg bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs sm:text-sm font-extrabold text-center"
+                              >
+                                {selectedCheckoutItem.category === "diary"
+                                  ? t("📦 4종 다이어리북 전체 받기 (영문 _EN.zip)", "📦 All-4 Diary PDFs (English _EN.zip)")
+                                  : t("📦 4종 스토리북 전체 받기 (영문 _EN.zip)", "📦 All-4 Storybook PDFs (English _EN.zip)")}
+                              </button>
+                            </div>
+                          )}
+
+                          <div
+                            className={`grid grid-cols-1 ${
+                              selectedCheckoutCharacters.length > 1 ? "lg:grid-cols-2" : ""
+                            } gap-2.5`}
+                          >
+                            {selectedCheckoutCharacters.map((bk) => {
+                              const isDiaryCat = selectedCheckoutItem.category === "diary";
+                              return (
+                                <div
+                                  key={bk.key}
+                                  className="bg-white rounded-lg p-3 border border-paper-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                                >
+                                  <span className="font-story font-extrabold text-sm text-cocoa-900">
+                                    {t(bk.characterKo, bk.characterEn)}
+                                  </span>
+
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        downloadCharacterPdf(bk, selectedCheckoutItem.category, "ko")
+                                      }
+                                      className="px-3 py-1.5 rounded-lg bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-extrabold"
+                                    >
+                                      {isDiaryCat
+                                        ? t("⬇ 한국어 PDF (_KO)", "⬇ Korean PDF (_KO)")
+                                        : t("⬇ 한국어 PDF (_KO)", "⬇ Korean PDF (_KO)")}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        downloadCharacterPdf(bk, selectedCheckoutItem.category, "en")
+                                      }
+                                      className="px-3 py-1.5 rounded-lg bg-cocoa-800 hover:bg-cocoa-700 text-white text-xs font-extrabold"
+                                    >
+                                      {t("⬇ 영문 PDF (_EN)", "⬇ English PDF (_EN)")}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        const vName =
+                                          lang === "ko"
+                                            ? bk.promoVideoFileNameKo
+                                            : bk.promoVideoFileNameEn;
+                                        triggerDirectFileDownload(bk.promoVideoUrl, vName);
+                                        triggerToast(
+                                          t(
+                                            `✓ [${bk.charShortKo}] 홍보영상 다운로드: ${vName}`,
+                                            `✓ Downloading [${bk.charShortEn}] Promo Video: ${vName}`
+                                          )
+                                        );
+                                      }}
+                                      className="px-2.5 py-1.5 rounded-lg bg-paper-100 hover:bg-paper-200 text-cocoa-900 text-xs font-extrabold"
+                                    >
+                                      {t("🎬 영상(MP4)", "🎬 Video")}
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            {/* ==================================================================
+                [맨 아래 그림 용품 · 유튜브 안내 박스 (그림 용품 통일)]
+               ================================================================== */}
+            <section id="section-emotional-supplies" className="scroll-mt-20 max-w-2xl mx-auto">
+              <div className="rounded-xl bg-white/90 border border-paper-300 px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
+                  <span className="font-story text-sm font-extrabold text-cocoa-900">
+                    {t("그림 용품이 필요하신가요?", "Looking for drawing supplies?")}
+                  </span>
+                  <span className="text-[11px] font-semibold text-cocoa-600">
+                    {t(
+                      "※ 제휴 링크 구매 시 일정액의 수수료를 제공받습니다.",
+                      "※ Affiliate link: we may earn a small commission."
+                    )}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <a
+                    href={INPOCK_HUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs font-extrabold whitespace-nowrap transition-all"
+                  >
+                    {t("그림 용품 보러가기 ↗", "Drawing Supplies ↗")}
+                  </a>
+                  <a
+                    href={YOUTUBE_HUB_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-paper-100 hover:bg-paper-200 text-cocoa-900 text-xs font-extrabold whitespace-nowrap transition-all"
+                  >
+                    {t("유튜브 ↗", "YouTube ↗")}
+                  </a>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          {/* ====================================================================
+              [홍보영상 모달 — 밝고 따뜻한 크림/화이트 톤 & 한국어 모드 시 100% 한국어]
+             ==================================================================== */}
+          {showPromoModal && (
+            <div
+              className="fixed inset-0 z-50 bg-[#FDF5E8]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+              onClick={() => setShowPromoModal(false)}
+            >
+              <div
+                className="bg-[#FFFDF9] rounded-[2rem] max-w-4xl w-full p-6 sm:p-8 border-2 border-paper-300 shadow-2xl space-y-6 my-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between border-b-2 border-paper-200 pb-4">
+                  <div>
+                    <span className="text-xs sm:text-sm font-extrabold tracking-wider text-sage-700 block">
+                      {t(
+                        "컬러봄북스 · 애니멀랜드 캐릭터 공식 홍보영상",
+                        "COLORBOM BOOKS · ANIMAL LAND OFFICIAL PROMO VIDEOS"
+                      )}
+                    </span>
+                    <h3 className="font-story text-xl sm:text-3xl font-extrabold text-cocoa-900 mt-0.5">
+                      {t(
+                        "컬러봄북스 <애니멀랜드> 홍보영상 (보미 · 루루 · 나보 · 레오)",
+                        "ColorBom Books <Animal Land> Promo Videos (Bomi · Lulu · Nabo · Leo)"
+                      )}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowPromoModal(false)}
+                    className="px-4 py-2 rounded-full bg-paper-100 hover:bg-paper-200 text-cocoa-900 font-extrabold text-sm"
+                  >
+                    {t("닫기 ✕", "Close ✕")}
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {SERIES_CATALOG.map((bk) => {
+                    const active = bk.key === activePromoCharKey;
+                    return (
+                      <button
+                        key={bk.key}
+                        type="button"
+                        onClick={() => setActivePromoCharKey(bk.key)}
+                        className={`text-left rounded-2xl p-3.5 border-2 transition-all flex items-center gap-3 ${
+                          active
+                            ? "bg-paper-50 border-cocoa-900 ring-2 ring-cocoa-900 shadow-xs"
+                            : "bg-white border-paper-200 hover:bg-paper-50"
+                        }`}
+                      >
+                        <img
+                          src={bk.coverColorImg}
+                          alt={t(bk.charShortKo, bk.charShortEn)}
+                          className="w-12 h-12 rounded-xl object-contain bg-white border border-paper-200 p-1 shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <span className="font-story font-extrabold text-sm sm:text-base text-cocoa-900 block truncate">
+                            {t(`${bk.charShortKo} 홍보영상`, `${bk.charShortEn} Video`)}
+                          </span>
+                          <span className="text-xs font-bold text-cocoa-700 block">
+                            {active ? t("▶ 현재 재생 중", "▶ Playing") : t("영상 선택", "Select")}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="font-story font-extrabold text-lg sm:text-xl text-cocoa-900">
+                      {t(activePromoObj.promoVideoTitleKo, activePromoObj.promoVideoTitleEn)}
+                    </h4>
+                    <span className="text-xs sm:text-sm font-bold text-cocoa-700">
+                      {t(
+                        "다이어리북 · 스토리북 규격: 190mm × 260mm (일반 공책·노트 크기) · 16페이지",
+                        "Diary Book & Storybook Size: 190mm × 260mm (Standard Notebook Size) · 16 Pages"
+                      )}
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl overflow-hidden bg-[#FDF6EC] border-2 border-paper-200 shadow-md aspect-video p-2">
+                    <video
+                      key={activePromoObj.promoVideoUrl}
+                      src={activePromoObj.promoVideoUrl}
+                      controls
+                      autoPlay
+                      playsInline
+                      controlsList="nodownload"
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="w-full h-full object-contain rounded-xl bg-[#FFFDF9]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ====================================================================
+              [이용가이드 및 판형·디지털 PDF 안내 모달]
+             ==================================================================== */}
+          {showGuideModal && (
+            <div
+              className="fixed inset-0 z-50 bg-[#FDF5E8]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+              onClick={() => setShowGuideModal(false)}
+            >
+              <div
+                className="bg-[#FFFDF9] rounded-3xl max-w-2xl w-full p-6 sm:p-8 border-2 border-paper-300 shadow-2xl space-y-5 my-auto"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between border-b-2 border-paper-200 pb-3">
+                  <h3 className="font-story text-xl sm:text-2xl font-extrabold text-cocoa-900">
+                    {t(
+                      "컬러봄북스 / 애니멀랜드 이용가이드 & 사이즈 안내",
+                      "ColorBom Books / Animal Land User Guide & Size Specs"
+                    )}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowGuideModal(false)}
+                    className="w-9 h-9 rounded-full bg-paper-100 text-cocoa-900 font-extrabold text-sm"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="space-y-3.5 text-xs sm:text-sm font-semibold text-cocoa-800 leading-relaxed">
+                  <div className="bg-paper-50 rounded-xl p-4 border border-paper-200 space-y-1.5">
+                    <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                      {t(
+                        "1. 판형 사이즈 예시 및 인쇄 규격 — 190mm × 260mm (일반 공책·노트 크기)",
+                        "1. Trim Size & Print Specs — 190mm × 260mm (Standard Notebook Size)"
+                      )}
+                    </h4>
+                    <p>
+                      {t(
+                        "• 판형 크기: 190mm × 260mm (일상에서 흔히 사용하는 일반 공책·노트 크기로, 성인이 그림 용품으로 편안하게 채색하고 일기를 기록하기에 넉넉한 세로형 비율입니다.)",
+                        "• Size: 190mm × 260mm (Equivalent to a familiar everyday notebook size, giving adults generous vertical space for drawing and writing.)"
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "• 해상도 및 여백: 300DPI 고해상도 기준, 출력 시 잘림 방지를 위해 사방 안전 여백 15mm 이상을 확보했습니다.",
+                        "• Resolution & Margins: 300DPI print quality with 15mm+ safe margins on all four sides."
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="bg-paper-50 rounded-xl p-4 border border-paper-200 space-y-1.5">
+                    <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                      {t(
+                        "2. 다이어리북 & 스토리북 2가지 구성과 통일된 이야기 (총 16페이지)",
+                        "2. Diary Book & Storybook Formats with Unified Stories (16 Pages)"
+                      )}
+                    </h4>
+                    <p>
+                      {t(
+                        "• 보미·루루·나보·레오 4종 모두 다이어리북과 스토리북에 동일한 풍성한 줄거리가 수록됩니다.",
+                        "• All 4 characters (Bomi, Lulu, Nabo, Leo) feature the exact same enriched story across both the Diary Book and Storybook."
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "• 1p 앞표지 / 2p 속지 / 3p 목차(1~6장) / 4p~15p 본문(왼쪽 짝수 페이지: 흑백 선화 도안, 오른쪽 홀수 페이지: 채색 참고 원화 + 이야기 + 다이어리 줄노트) / 16p 전체 구성 안내 및 로고",
+                        "• 1p Cover / 2p Flyleaf / 3p Contents (Ch.1–6) / 4p–15p Main Spreads (Left Even: B&W Line-Art, Right Odd: Reference Art + Story + Diary Lined Note) / 16p Full Spec Guide & Logo"
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="bg-paper-50 rounded-xl p-4 border border-paper-200 space-y-1.5">
+                    <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                      {t(
+                        "3. 추천 그림 용품 안내",
+                        "3. Recommended Drawing Supplies"
+                      )}
+                    </h4>
+                    <p>
+                      {t(
+                        "• 190×260mm 선화 도안을 편안하게 채울 수 있는 수채 색연필, 고체 수채화 물감, 그리고 PDF 출력용 도톰한 수채화지(300g) 등 좋아하는 그림 용품으로 자유롭게 그려 보세요.",
+                        "• Enjoy filling the 190×260mm line-art pages with your favorite drawing supplies—such as watercolor pencils, solid watercolor paints, and thick 300g watercolor paper for PDF printing."
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="bg-sage-50 rounded-xl p-4 border-2 border-sage-600/30 space-y-1.5">
+                    <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                      {t(
+                        "4. 한·영 디지털 PDF 즉시 다운로드 안내",
+                        "4. Language-Matched Digital PDF Downloads"
+                      )}
+                    </h4>
+                    <p>
+                      {t(
+                        "• 한국어(KO) 모드에서는 한국어판 PDF가, 영문(EN) 모드에서는 영문판 PDF가 선택한 언어에 맞춰 즉시 다운로드됩니다.",
+                        "• In Korean (KO) mode, Korean-edition PDFs are downloaded; in English (EN) mode, full English-edition PDFs are downloaded immediately."
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "• 현재 컬러봄북스는 디지털 PDF 전용(테스트 결제 모드)으로 운영되며 결제 즉시 파일을 내려받을 수 있습니다.",
+                        "• ColorBom Books currently operates as a Digital PDF-only service (test payment mode) with instant downloads after checkout."
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="bg-white rounded-xl p-4 border-2 border-paper-300 flex flex-wrap items-center justify-between gap-2">
+                    <div className="space-y-0.5">
+                      <span className="font-story font-extrabold text-sm sm:text-base text-cocoa-900 block">
+                        {t(
+                          "컬러봄북스 추천 그림 용품 (선화 책 맞춤 3선)",
+                          "ColorBom Books Curated Drawing Supplies"
+                        )}
+                      </span>
+                      <p className="text-xs font-semibold text-cocoa-700">
+                        {t(
+                          "선화 도안과 잘 어울리는 그림 용품을 모아두었습니다. (구매 시 이에 따른 일정액의 수수료를 제공받습니다.)",
+                          "Curated drawing supplies for our line-art pages. (We may earn a small commission from qualifying purchases.)"
+                        )}
+                      </p>
+                    </div>
+                    <a
+                      href={INPOCK_HUB_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs sm:text-sm font-story font-extrabold text-cocoa-900 underline underline-offset-4 shrink-0"
+                    >
+                      {t("그림 용품 보러가기 ↗", "Drawing Supplies ↗")}
+                    </a>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowGuideModal(false)}
+                  className="w-full py-3.5 rounded-full bg-cocoa-900 text-white text-sm sm:text-base font-extrabold"
+                >
+                  {t("확인", "Got It")}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ====================================================================
+              [로그인 / 회원가입 모달]
+             ==================================================================== */}
+          {showAuthModal && (
+            <div
+              className="fixed inset-0 z-50 bg-[#FDF5E8]/85 backdrop-blur-md flex items-center justify-center p-4"
+              onClick={() => setShowAuthModal(false)}
+            >
+              <div
+                className="bg-[#FFFDF9] rounded-3xl max-w-md w-full p-7 border-2 border-paper-300 shadow-2xl space-y-5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-story text-xl sm:text-2xl font-extrabold text-cocoa-900">
+                    {authMode === "login"
+                      ? t("로그인", "Log In")
+                      : t("회원가입", "Sign Up")}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setShowAuthModal(false)}
+                    className="w-8 h-8 rounded-full bg-paper-100 text-cocoa-900 font-extrabold text-sm"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 bg-paper-100 p-1 rounded-xl text-xs sm:text-sm font-extrabold">
+                  <button
+                    type="button"
+                    onClick={() => setAuthMode("login")}
+                    className={`py-2.5 rounded-lg ${
+                      authMode === "login" ? "bg-white text-cocoa-900 shadow-2xs" : "text-cocoa-700"
+                    }`}
+                  >
+                    {t("로그인", "Log In")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAuthMode("signup")}
+                    className={`py-2.5 rounded-lg ${
+                      authMode === "signup" ? "bg-white text-cocoa-900 shadow-2xs" : "text-cocoa-700"
+                    }`}
+                  >
+                    {t("회원가입", "Sign Up")}
+                  </button>
+                </div>
+
+                <form onSubmit={handleAuthSubmit} className="space-y-3.5">
+                  {authMode === "signup" && (
+                    <div>
+                      <label className="text-xs sm:text-sm font-extrabold text-cocoa-900 block mb-1">
+                        {t("이름 (닉네임)", "Name (Nickname)")}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={authName}
+                        onChange={(e) => setAuthName(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-paper-300 text-sm font-bold text-cocoa-900"
+                      />
+                    </div>
+                  )}
+                  <div>
+                    <label className="text-xs sm:text-sm font-extrabold text-cocoa-900 block mb-1">
+                      {t("이메일", "Email")}
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={authEmail}
+                      onChange={(e) => setAuthEmail(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-paper-300 text-sm font-bold text-cocoa-900"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs sm:text-sm font-extrabold text-cocoa-900 block mb-1">
+                      {t("비밀번호", "Password")}
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={authPassword}
+                      onChange={(e) => setAuthPassword(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-paper-300 text-sm font-bold text-cocoa-900"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 rounded-full bg-cocoa-900 text-white font-extrabold text-sm sm:text-base"
+                  >
+                    {authMode === "login"
+                      ? t("로그인하기", "Log In")
+                      : t("회원가입 완료", "Create Account")}
+                  </button>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* ====================================================================
+              하단 마무리 (작고 차분한 로고 & 작은 글씨 크기)
+             ==================================================================== */}
+          <footer className="max-w-4xl w-full mx-auto px-4 pt-6 pb-2 text-center space-y-1">
+            <BrandLogo size="footer" className="mx-auto opacity-80" />
+            <p className="text-[11px] text-cocoa-600 font-medium">
+              {t(
+                "© 컬러봄북스 · <애니멀랜드> 보미 · 루루 · 나보 · 레오 (190×260mm · 16P)",
+                "© ColorBom Books · <Animal Land> Bomi · Lulu · Nabo · Leo (190×260mm · 16P)"
+              )}
+            </p>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
