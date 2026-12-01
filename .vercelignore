@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules
+data
+.git
+.connect-ai-dev
+gha-creds-*.json
+*.pem
+*.key
