@@ -2,3 +2,7 @@
 .env.*
 node_modules/
 .DS_Store
+!.env.example
+data/
+*.sqlite
+.connect-ai-dev/
