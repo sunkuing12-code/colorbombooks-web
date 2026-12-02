@@ -222,6 +222,10 @@
       } catch (_) {}
     }
 
+    // 1월 정식 오픈 전 외부 무료 다운로드 방지 잠금 (정식 토스 결제 오픈 시 false로 전환)
+    const PRELAUNCH_DOWNLOAD_LOCK = true;
+    const ADMIN_TEST_EMAILS = ["sunkuing12@gmail.com"];
+
     async function requestCollabomPayment(orderPayload, onSuccess, onCancelOrError) {
       try {
         // [A] 토스페이먼츠(Toss Payments) 테스트 결제 모드
@@ -1081,6 +1085,7 @@
 
       // Modals & Toast
       const [showGuideModal, setShowGuideModal] = useState(false);
+      const [showPrelaunchModal, setShowPrelaunchModal] = useState(false);
       const [currentUser, setCurrentUser] = useState(null);
       const [showAuthModal, setShowAuthModal] = useState(false);
       const [authMode, setAuthMode] = useState("login");
@@ -1160,7 +1165,7 @@
       useEffect(() => {
         try {
           const params = new URLSearchParams(window.location.search);
-          if (params.get("paymentStatus") === "success") {
+          if (!PRELAUNCH_DOWNLOAD_LOCK && params.get("paymentStatus") === "success") {
             const retItemId = params.get("itemId") || "item-diary-pdf";
             const retScope = params.get("charScope") || "bomi";
             const retOrderId = params.get("orderId") || `CB-${Date.now().toString().slice(-6)}`;
@@ -1181,7 +1186,17 @@
         } catch (_) {}
       }, []);
 
+      const isAdminTestUser = Boolean(
+        currentUser &&
+          ADMIN_TEST_EMAILS.includes((currentUser.email || "").trim().toLowerCase())
+      );
+
       const handlePayNow = () => {
+        if (PRELAUNCH_DOWNLOAD_LOCK && !isAdminTestUser) {
+          setShowPrelaunchModal(true);
+          return;
+        }
+
         const orderPayload = {
           orderId: `CB-${Date.now().toString().slice(-6)}`,
           orderName: `${selectedCheckoutItem.titleKo} (${
@@ -2547,6 +2562,10 @@
                       >
                         {isCurrentCheckoutPaid
                           ? t("결제 완료 ✓", "Paid ✓")
+                          : PRELAUNCH_DOWNLOAD_LOCK && !isAdminTestUser
+                          ? t("1월 정식 오픈 예정", "Opening in January")
+                          : isAdminTestUser
+                          ? t("관리자 테스트 결제", "Admin Test Checkout")
                           : t("PDF 결제하기", "Pay for PDF")}
                       </button>
                     </div>
@@ -2850,6 +2869,12 @@
                     </p>
                     <p>
                       {t(
+                        "• 한국어판(_KO) · 영문판(_EN) 동시 제공: 한 번 결제하시면 한국어판과 영문판 PDF, 그리고 캐릭터 홍보영상(MP4)까지 모두 함께 다운받으실 수 있습니다.",
+                        "• Both Korean (_KO) & English (_EN) Included: A single purchase unlocks both the Korean and English PDF editions plus the character promo video (MP4)."
+                      )}
+                    </p>
+                    <p>
+                      {t(
                         "• 다운받은 뒤 여는 법: 노트북에서는 '다운로드' 폴더의 .pdf 파일을 더블클릭하면 바로 열리고(Ctrl+P로 인쇄), 휴대폰·태블릿에서는 파일을 눌러 '공유 → 굿노트·삼성노트·아이비스페인트'로 보내면 바로 색칠할 수 있습니다.",
                         "• How to open after download: On a laptop, double-click the .pdf in your Downloads folder (Ctrl+P / Cmd+P to print). On a phone/tablet, tap Share → GoodNotes, Samsung Notes, or ibisPaint to start coloring."
                       )}
@@ -3106,6 +3131,55 @@
                       : t("회원가입 완료", "Create Account")}
                   </button>
                 </form>
+              </div>
+            </div>
+          )}
+
+          {/* 1월 정식 오픈 준비 중 안내 모달 (외부 방문자 무료 다운로드 차단) */}
+          {showPrelaunchModal && (
+            <div
+              className="fixed inset-0 z-50 bg-cocoa-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+              onClick={() => setShowPrelaunchModal(false)}
+            >
+              <div
+                className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border-2 border-paper-300 shadow-2xl space-y-4 text-center"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                  {t("COMING SOON · 1월 정식 오픈", "COMING SOON · OPENING IN JANUARY")}
+                </div>
+                <h3 className="font-story font-extrabold text-xl sm:text-2xl text-cocoa-900">
+                  {t("정식 오픈 준비 중입니다", "Official Launch Coming Soon")}
+                </h3>
+                <p className="text-xs sm:text-sm font-semibold text-cocoa-700 leading-relaxed">
+                  {t(
+                    "컬러봄북스 디지털 PDF 정식 판매 및 다운로드는 1월 정식 결제(토스페이먼츠) 오픈과 함께 시작됩니다. 지금은 각 캐릭터의 앞표지~2장 무료 미리보기를 먼저 감상해 보세요!",
+                    "Official PDF checkout and downloads will open in January with live payment support. For now, please enjoy the free preview (Cover & Chapters 1–2) of all 4 characters!"
+                  )}
+                </p>
+                <div className="bg-paper-50 rounded-xl p-3 border border-paper-200 text-xs font-bold text-cocoa-800">
+                  {t("오픈 알림 및 문의: sunkuing12@gmail.com", "Launch inquiry: sunkuing12@gmail.com")}
+                </div>
+                <div className="flex flex-col gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setShowPrelaunchModal(false)}
+                    className="w-full py-3 rounded-full bg-cocoa-900 hover:bg-cocoa-800 text-white font-extrabold text-sm"
+                  >
+                    {t("미리보기로 돌아가기", "Back to Free Preview")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowPrelaunchModal(false);
+                      setAuthMode("login");
+                      setShowAuthModal(true);
+                    }}
+                    className="w-full py-2 text-[11px] font-bold text-cocoa-500 hover:text-cocoa-800 underline"
+                  >
+                    {t("관리자 테스트 로그인", "Admin Test Login")}
+                  </button>
+                </div>
               </div>
             </div>
           )}
