@@ -1343,7 +1343,7 @@
         e.preventDefault();
         const displayName =
           authName.trim() ||
-          (authEmail ? authEmail.split("@")[0] : t("컬러봄 독자", "Collabom Reader"));
+          (authEmail ? authEmail.split("@")[0] : t("컬러봄 독자", "ColorBom Reader"));
         setCurrentUser({ name: displayName, email: authEmail });
         setShowAuthModal(false);
         triggerToast(t(`환영합니다, ${displayName}님.`, `Welcome, ${displayName}.`));
@@ -1352,8 +1352,8 @@
       // Compact Quick-Checkout Bar (디지털 PDF 전용)
       const renderViewerBottomQuickCheckoutBoxes = () => {
         const isDiary = bookViewMode === "diary";
-        const pdfPriceKrw = isDiary ? 7900 : 6900;
-        const pdfPriceUsd = isDiary ? "6.20" : "5.50";
+        const pdfPriceKrw = isDiary ? 6900 : 5900;
+        const pdfPriceUsd = isDiary ? "5.50" : "5.00";
 
         return (
           <div className="pt-4 border-t border-paper-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-paper-50/90 rounded-2xl px-4 py-3">
@@ -2829,6 +2829,33 @@
                 </div>
 
                 <div className="space-y-3.5 text-xs sm:text-sm font-semibold text-cocoa-800 leading-relaxed">
+                  <div className="bg-amber-50 rounded-xl p-4 border-2 border-amber-300/80 space-y-1.5">
+                    <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
+                      {t(
+                        "0. PDF가 처음이신가요? 30초 초간단 시작 가이드",
+                        "0. New to PDF Books? 30-Second Beginner's Guide"
+                      )}
+                    </h4>
+                    <p>
+                      {t(
+                        "• PDF란? 별도 프로그램 없이 노트북·스마트폰·태블릿 어디서나 종이책처럼 똑같이 열리고, 필요할 때 인쇄까지 할 수 있는 전자책 파일(.pdf)입니다.",
+                        "• What is a PDF? A universal digital book file (.pdf) that opens cleanly on any laptop, phone, or tablet—and can be printed anytime."
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "• 무엇을 선택할까요? ① 스토리북(5,900원): 왼쪽 색칠 도안 + 오른쪽 큼직한 참고 원화와 이야기(그림과 이야기에 집중) / ② 다이어리북(6,900원): 원화·이야기 아래에 날짜·기분·7줄 일기 칸 포함(색칠하며 하루 기록).",
+                        "• Which edition should I pick? ① Storybook ($5.00): Line-art + large reference art & full story / ② Diary Book ($5.50): Adds Date, Mood tracker & 7-line journal space."
+                      )}
+                    </p>
+                    <p>
+                      {t(
+                        "• 다운받은 뒤 여는 법: 노트북에서는 '다운로드' 폴더의 .pdf 파일을 더블클릭하면 바로 열리고(Ctrl+P로 인쇄), 휴대폰·태블릿에서는 파일을 눌러 '공유 → 굿노트·삼성노트·아이비스페인트'로 보내면 바로 색칠할 수 있습니다.",
+                        "• How to open after download: On a laptop, double-click the .pdf in your Downloads folder (Ctrl+P / Cmd+P to print). On a phone/tablet, tap Share → GoodNotes, Samsung Notes, or ibisPaint to start coloring."
+                      )}
+                    </p>
+                  </div>
+
                   <div className="bg-paper-50 rounded-xl p-4 border border-paper-200 space-y-1.5">
                     <h4 className="font-story font-extrabold text-base sm:text-lg text-cocoa-900">
                       {t(
